@@ -396,13 +396,15 @@ function render() {
   byId('description').textContent = row.description || levels[state.level][1];
   byId('route').hidden = !moving;
   byId('route').textContent = moving ? `Starts moving at ${(row.step*.05-row.lead/(state.speed/100)).toFixed(2)} s · verified contact at ${(row.step*.05).toFixed(2)} s` : '';
-  byId('speed-row').hidden = !moving; byId('motion').hidden = !moving;
-  byId('motion').textContent = state.animate ? 'Show crossing frame' : 'Play animation';
-  byId('caption').textContent = moving ? 'Reference replay · Yellow shows the gripper path, cyan tracks the cylinder. The ring marks verified contact.' : state.level === 'II'
-    ? 'Yellow · Level I gripper path　 Ring · verified robot contact with the new cylinder'
-    : 'Yellow · recorded Level I gripper path　 Blue · target　 Orange · original obstacle';
+  byId('speed-row').hidden = !moving; byId('motion').hidden = false;
+  byId('motion').textContent = state.animate ? (moving ? 'Show crossing frame' : 'Show start frame') : 'Play animation';
+  byId('caption').textContent = moving ? 'π0.5 reference replay · Yellow shows the gripper path, cyan tracks the cylinder. The ring marks verified contact.' : state.level === 'II'
+    ? 'π0.5 reference replay · Yellow · Level I gripper path　 Ring · verified robot contact with the new cylinder'
+    : 'π0.5 replay · Yellow · recorded Level I gripper path　 Blue · target　 Orange · original obstacle';
   const scene = byId('scene');
-  const src = moving ? row.path + (state.animate ? '-' + state.speed + '.webp' : '-hit.webp') : row.path;
+  const src = moving
+    ? row.path + (state.animate ? '-' + state.speed + '.webp' : '-hit.webp')
+    : (state.animate ? row.path.replace(/\.webp$/, '-anim.webp') : row.path);
   scene.alt = 'Level ' + state.level + '. ' + row.name + '. ' + (byId('caption').textContent);
   if (scene.getAttribute('src') !== src) scene.src = src;
   rows.forEach((item, index) => {
