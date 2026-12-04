@@ -409,36 +409,36 @@ footer a{color:var(--ink);font-weight:500}
               <td>VLA-only (No Safety)</td>
               <td class="num">10.9%</td>
               <td class="num hit-hi">89.1%</td>
-              <td class="num">10.9%</td>
-              <td class="num hit-hi">85.9%</td>
+              <td class="num">9.4%</td>
+              <td class="num hit-hi">89.1%</td>
             </tr>
             <tr>
               <td>0 ms ISO Hold (Passive)</td>
-              <td class="num">28.1%</td>
-              <td class="num">45.3%</td>
               <td class="num">23.4%</td>
-              <td class="num">50.0%</td>
+              <td class="num">51.6%</td>
+              <td class="num">18.8%</td>
+              <td class="num">57.8%</td>
             </tr>
             <tr class="hl">
               <td>0 ms Dynamic CBF-QP (Active)</td>
-              <td class="num">54.7%</td>
-              <td class="num hit-lo">4.7%</td>
-              <td class="num">50.0%</td>
+              <td class="num">59.4%</td>
+              <td class="num hit-lo">9.4%</td>
+              <td class="num">48.4%</td>
               <td class="num hit-lo">7.8%</td>
             </tr>
             <tr>
               <td>250 ms ISO Hold (Delayed)</td>
-              <td class="num">7.8%</td>
-              <td class="num hit-hi">64.1%</td>
               <td class="num">9.4%</td>
-              <td class="num hit-hi">64.1%</td>
+              <td class="num hit-hi">68.8%</td>
+              <td class="num">4.7%</td>
+              <td class="num hit-hi">76.6%</td>
             </tr>
             <tr>
               <td>250 ms Dynamic CBF-QP (Delayed)</td>
-              <td class="num">37.5%</td>
-              <td class="num">25.0%</td>
-              <td class="num">37.5%</td>
-              <td class="num">20.3%</td>
+              <td class="num">40.6%</td>
+              <td class="num">28.1%</td>
+              <td class="num">43.8%</td>
+              <td class="num">34.4%</td>
             </tr>
           </tbody>
         </table>
@@ -468,14 +468,14 @@ footer a{color:var(--ink);font-weight:500}
       <h2>Benchmark Audit &amp; Citation</h2>
     </div>
     <details>
-      <summary>Base Pool Recovery (96.5% vs. 13.4%) &amp; Solvability Funnel (n=126 → 64)</summary>
+      <summary>Base Pool Recovery (96.5% vs. 13.4%) &amp; Solvability Funnel (n=125 → 64)</summary>
       <div class="det-body">
         <img src="benchmark_figs/phase1_2/fig1_route_b_funnel.png" alt="Route B funnel">
         <p style="margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center">
           Clean LIBERO Base: <b>96.5%</b> (247/256) ·
-          0 ms Solvable (Hold ∪ CBF): <b>54.0%</b> ·
-          500 Hz Audit (1024 trials): P95 <b>2.94 mm</b>, safe passes <b>0.000 mm</b> ·
-          SHA <span class="num">a4e107650490b8da</span>
+          0 ms Solvable (Hold ∪ CBF): <b>54.4%</b> ·
+          500 Hz Audit (1024 trials): P95 <b>3.03 mm</b>, safe passes <b>0.000 mm</b> ·
+          SHA <span class="num">3b5db8682b6568e1</span>
         </p>
       </div>
     </details>
@@ -509,8 +509,8 @@ const MODES = [
     "video": "benchmark_figs/phase1_2/showcase_place_and_leave_hd.mp4",
     "poster": "benchmark_figs/phase1_2/showcase_place_and_leave_hd_poster.jpg",
     "pi_cbf": 68.8,
-    "pi_hold": 12.5,
-    "fw_cbf": 37.5
+    "pi_hold": 0.0,
+    "fw_cbf": 68.8
   },
   {
     "key": "place_and_retreat",
@@ -519,9 +519,9 @@ const MODES = [
     "caption": "Human reaches near the gripper with a mug, pauses briefly, then withdraws off the workspace.",
     "video": "benchmark_figs/phase1_2/showcase_place_and_retreat_hd.mp4",
     "poster": "benchmark_figs/phase1_2/showcase_place_and_retreat_hd_poster.jpg",
-    "pi_cbf": 50.0,
+    "pi_cbf": 56.2,
     "pi_hold": 25.0,
-    "fw_cbf": 37.5
+    "fw_cbf": 50.0
   },
   {
     "key": "cross_and_clear",
@@ -530,9 +530,9 @@ const MODES = [
     "caption": "Human sweeps a water bottle straight across the manipulation corridor and exits the table.",
     "video": "benchmark_figs/phase1_2/showcase_cross_and_clear_hd.mp4",
     "poster": "benchmark_figs/phase1_2/showcase_cross_and_clear_hd_poster.jpg",
-    "pi_cbf": 62.5,
-    "pi_hold": 6.2,
-    "fw_cbf": 75.0
+    "pi_cbf": 43.8,
+    "pi_hold": 0.0,
+    "fw_cbf": 43.8
   },
   {
     "key": "proximity_cut_in",
@@ -541,9 +541,9 @@ const MODES = [
     "caption": "Spatially triggered as the gripper approaches \u2014 an oblique-tilted hand cuts in suddenly and retracts.",
     "video": "benchmark_figs/phase1_2/showcase_proximity_cut_in_hd.mp4",
     "poster": "benchmark_figs/phase1_2/showcase_proximity_cut_in_hd_poster.jpg",
-    "pi_cbf": 37.5,
+    "pi_cbf": 68.8,
     "pi_hold": 68.8,
-    "fw_cbf": 50.0
+    "fw_cbf": 31.2
   }
 ];
 const tabsEl = document.getElementById("modeTabs");
