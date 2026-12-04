@@ -3,23 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070d14">
-<title>R³ · SafeLIBERO-Pro — Real-Time Dynamic Human-Hand Safety Benchmark</title>
+<meta name="theme-color" content="#ffffff">
+<title>R³ · SafeLIBERO-Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f8fafc;
+  --bg:#ffffff;
+  --alt:#f8fafc;
   --ink:#0f172a;
-  --muted:#475569;
+  --ink-soft:#334155;
+  --muted:#64748b;
   --line:#e2e8f0;
-  --surface:#ffffff;
   --teal:#0d9488;
   --teal-dark:#0f766e;
-  --teal-soft:#f0fdfa;
-  --blue:#2563eb;
-  --amber:#d97706;
   --red:#dc2626;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -27,537 +25,447 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--teal-dark);text-decoration:none}
+a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3.5vw,36px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 
-/* ===== FULL-VIEWPORT 6x6 ANIMATED MOSAIC HERO (libero-safety.github.io style) ===== */
+/* ===== CRYSTAL-CLEAR BRIGHT 6x6 ANIMATED MOSAIC HERO ===== */
 .hero{
   position:relative;
-  min-height:92vh;
+  height:100vh;
+  min-height:600px;
+  max-height:960px;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:#070d14;
-  color:#f8fafc;
-  text-align:center;
+  background:#e2e8f0;
 }
 .hero-bg{
   position:absolute;
-  inset:-3%;
-  background:url("benchmark_figs/phase1_2/hero_mosaic_6x6.webp") center/cover no-repeat;
-  filter:brightness(0.46) saturate(1.12);
-  transform:scale(1.03);
+  inset:0;
+  background:url("benchmark_figs/phase1_2/hero_mosaic_6x6.webp?v=2") center/cover no-repeat;
+  filter:brightness(1.06) contrast(1.05) saturate(1.12);
   z-index:0;
 }
-.hero-scrim{
+/* Featherlight edge framing ONLY — zero black veil so every single tile stays bright & clear */
+.hero-vignette{
   position:absolute;
   inset:0;
-  background:
-    radial-gradient(ellipse 75% 65% at 50% 48%, rgba(7,13,20,0.42) 0%, rgba(7,13,20,0.84) 78%, rgba(7,13,20,0.96) 100%),
-    linear-gradient(180deg, rgba(7,13,20,0.48) 0%, rgba(7,13,20,0.28) 45%, rgba(7,13,20,0.95) 100%);
+  background:radial-gradient(ellipse 75% 70% at 50% 50%, rgba(15,23,42,0.0) 45%, rgba(15,23,42,0.16) 100%);
   z-index:1;
+  pointer-events:none;
 }
-.hero-inner{
+/* Compact bright Apple-style frosted-glass plate ONLY behind Title + 1-line Subtitle + 4 Pills */
+.hero-card{
   position:relative;
   z-index:2;
-  max-width:960px;
-  padding:84px 24px 64px;
+  width:min(92vw,720px);
+  padding:clamp(28px,4vw,44px) clamp(24px,4.5vw,50px);
+  border-radius:28px;
+  text-align:center;
+  color:var(--ink);
+  background:rgba(255,255,255,0.82);
+  border:1px solid rgba(255,255,255,0.95);
+  backdrop-filter:blur(18px) saturate(1.45);
+  -webkit-backdrop-filter:blur(18px) saturate(1.45);
+  box-shadow:0 24px 64px -18px rgba(15,23,42,0.28), 0 2px 6px rgba(15,23,42,0.06);
 }
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 16px;border-radius:999px;
-  background:rgba(13,148,136,0.22);
-  border:1px solid rgba(94,234,212,0.42);
-  backdrop-filter:blur(10px);
-  color:#99f6e4;
-  font:600 12px var(--mono);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-}
-.hero h1{
-  margin:20px auto 14px;
-  font-size:clamp(42px,6.8vw,78px);
-  line-height:1.02;
+.hero-card h1{
+  margin:0;
+  font-size:clamp(34px,5.2vw,60px);
+  line-height:1.05;
   font-weight:900;
-  letter-spacing:-.045em;
-  background:linear-gradient(180deg,#ffffff 25%,#cbd5e1 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  text-shadow:0 12px 40px rgba(0,0,0,0.35);
+  letter-spacing:-0.045em;
+  color:var(--ink);
 }
-.hero-tag{
-  margin:0 auto;
-  max-width:64ch;
-  font-size:clamp(17px,1.9vw,22px);
+.hero-card .sub{
+  margin:12px auto 0;
+  max-width:50ch;
+  font-size:clamp(14.5px,1.55vw,17.5px);
   font-weight:500;
-  color:#e2e8f0;
-  line-height:1.45;
+  line-height:1.48;
+  color:var(--ink-soft);
 }
 .hero-pills{
-  margin-top:32px;
-  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+  margin-top:24px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
 }
 .pill{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:11px 22px;border-radius:999px;
-  font-size:14.5px;font-weight:600;
-  color:#f8fafc;
-  background:rgba(15,23,42,0.68);
-  border:1px solid rgba(255,255,255,0.22);
-  backdrop-filter:blur(12px);
-  transition:all .18s ease;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border-radius:999px;
+  font-size:13.5px;font-weight:600;letter-spacing:-0.01em;
+  color:var(--ink);
+  background:rgba(255,255,255,0.92);
+  border:1px solid rgba(15,23,42,0.14);
+  box-shadow:0 1px 2px rgba(15,23,42,0.05);
+  transition:all .16s ease;
 }
-.pill:hover{background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.5);transform:translateY(-2px)}
-.pill.accent{
-  background:linear-gradient(135deg,#0d9488,#0f766e);
-  border-color:rgba(94,234,212,0.5);
-  box-shadow:0 10px 28px -6px rgba(13,148,136,0.55);
-}
-.pill.accent:hover{filter:brightness(1.08)}
-.pill.soon{opacity:.76;cursor:default}
-.pill.soon:hover{transform:none}
-.pill small{font:500 11px var(--mono);opacity:.78}
+.pill:hover{background:#ffffff;border-color:var(--ink);transform:translateY(-1.5px);box-shadow:0 6px 16px -6px rgba(15,23,42,0.2)}
+.pill.primary{background:var(--ink);color:#ffffff;border-color:var(--ink)}
+.pill.primary:hover{background:#1e293b;border-color:#1e293b}
+.pill.soon{color:var(--muted);background:rgba(255,255,255,0.68);border-color:rgba(15,23,42,0.1);cursor:default}
+.pill.soon:hover{transform:none;box-shadow:0 1px 2px rgba(15,23,42,0.05);border-color:rgba(15,23,42,0.1)}
+.pill .tag{font:500 11px var(--mono);opacity:.68}
 
-.hero-stats{
-  margin:44px auto 0;
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-  max-width:860px;
-}
-.hstat{
-  background:rgba(15,23,42,0.62);
-  border:1px solid rgba(255,255,255,0.14);
-  backdrop-filter:blur(14px);
-  border-radius:16px;
-  padding:16px 14px;
-}
-.hstat .v{font:800 clamp(22px,2.5vw,30px) var(--sans);letter-spacing:-.03em;color:#ffffff}
-.hstat .v.teal{color:#5eead4}
-.hstat .l{margin-top:3px;font:500 11.5px var(--mono);color:#94a3b8;text-transform:uppercase;letter-spacing:.03em}
-
-/* Sticky mini nav */
-.nav{
-  position:sticky;top:0;z-index:40;
-  background:rgba(248,250,252,0.90);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.nav-in{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.nav-brand{font-weight:800;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:8px}
-.nav-brand span{background:#0f172a;color:#fff;padding:2px 8px;border-radius:6px;font-size:13px}
-.nav-links{display:flex;gap:20px;font-size:13.5px;font-weight:600}
-.nav-links a{color:var(--muted)}
-.nav-links a:hover{color:var(--teal-dark)}
-
-/* Sections */
-section{padding:54px 0}
-section.alt{background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sec-head{text-align:center;max-width:780px;margin:0 auto 28px}
-.sec-kicker{font:600 11.5px var(--mono);color:var(--teal-dark);letter-spacing:.08em;text-transform:uppercase}
-.sec-head h2{margin:6px 0 8px;font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-.035em}
-.sec-head p{margin:0;color:var(--muted);font-size:15px}
-
-/* 3-Stage Safety Chain */
-.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.stage{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px;
-  position:relative;transition:transform .15s ease;
-}
-.stage.active{
-  background:linear-gradient(135deg,#f0fdfa 0%,#ffffff 100%);
-  border:2px solid var(--teal);
-  box-shadow:0 14px 32px -12px rgba(13,148,136,0.28);
-}
-.stage-num{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#64748b}
-.stage.active .stage-num{color:var(--teal-dark)}
-.stage h3{margin:6px 0 6px;font-size:18px;font-weight:800;letter-spacing:-.02em}
-.stage p{margin:0;font-size:13.5px;color:var(--muted)}
-.stage-chip{
-  display:inline-block;margin-top:12px;padding:3px 10px;border-radius:999px;
-  font:600 11px var(--mono);background:#f1f5f9;color:#475569;
-}
-.stage.active .stage-chip{background:var(--teal);color:#ffffff}
-
-/* Cards & Media */
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:20px;
-  padding:20px;box-shadow:0 10px 28px -12px rgba(15,23,42,0.08);
-}
-.media-frame{
-  border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0f172a;
-}
-.media-frame img{width:100%;height:auto}
-.tri-cap{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;
-}
-.tri-pill{
-  border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:#f8fafc;
-  font-size:13px;
-}
-.tri-pill strong{display:block;font-size:13.5px;margin-bottom:2px}
-.tri-pill.red{background:#fef2f2;border-color:#fecaca;color:#991b1b}
-.tri-pill.amber{background:#fffbeb;border-color:#fde68a;color:#92400e}
-.tri-pill.teal{background:#f0fdfa;border-color:#99f6e4;color:#115e59}
-
-/* Interactive 4-Mode Tabs */
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
-.tab-btn{
-  padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
-  font:600 13.5px var(--sans);color:var(--muted);cursor:pointer;transition:all .15s ease;
-}
-.tab-btn:hover{border-color:var(--teal);color:var(--teal-dark)}
-.tab-btn.active{background:#0f172a;border-color:#0f172a;color:#ffffff;box-shadow:0 6px 16px -4px rgba(15,23,42,0.3)}
-.mode-meta{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);
-}
-.mode-badges{display:flex;flex-wrap:wrap;gap:8px;font:600 12px var(--mono)}
-.mbadge{padding:4px 10px;border-radius:8px;background:#f1f5f9;color:#334155}
-.mbadge.teal{background:#ccfbf1;color:#115e59}
-.mbadge.blue{background:#dbeafe;color:#1d4ed8}
-
-/* Compact Tables */
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:16px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-th{font:700 11.5px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#475569;background:#f8fafc}
-tr.hl{background:#f0fdfa;font-weight:700}
-tr.hl td{color:#115e59}
-.num{font-family:var(--mono)}
-
-/* BibTeX & Scroll cue */
 .scroll-cue{
   position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;
-  color:rgba(226,232,240,0.72);font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;
-  display:flex;flex-direction:column;align-items:center;gap:4px;animation:bob 2.2s ease-in-out infinite;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(255,255,255,0.86);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.95);
+  box-shadow:0 6px 18px -6px rgba(15,23,42,0.22);
+  color:var(--ink);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;
 }
-@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
-.bib-box{
-  position:relative;background:#0f172a;color:#e2e8f0;border-radius:16px;padding:18px 20px;
-  font:12.5px/1.65 var(--mono);overflow-x:auto;border:1px solid #1e293b;
-}
-.copy-btn{
-  position:absolute;top:12px;right:12px;padding:5px 12px;border-radius:8px;
-  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#f8fafc;
-  font:600 11.5px var(--mono);cursor:pointer;transition:all .15s ease;
-}
-.copy-btn:hover{background:var(--teal);border-color:var(--teal)}
 
-/* Footer */
-footer{padding:34px 0;text-align:center;color:#64748b;font-size:13px;border-top:1px solid var(--line)}
+/* Minimal Sticky Nav */
+.nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:800;font-size:14.5px;letter-spacing:-0.025em}
+.nav-links{display:flex;gap:24px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
 
-@media (max-width:860px){
-  .hero-stats,.chain,.tri-cap{grid-template-columns:1fr 1fr}
+/* Clean Spacious Sections */
+section{padding:64px 0}
+section.alt{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{text-align:center;max-width:640px;margin:0 auto 30px}
+.head h2{margin:0 0 6px;font-size:clamp(22px,2.8vw,32px);font-weight:800;letter-spacing:-0.035em;color:var(--ink)}
+.head p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* Ultra-clean 3-Stage Progression Strip */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{
+  padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:#ffffff;
+}
+.step.focus{
+  border:1.5px solid var(--teal);
+  background:linear-gradient(135deg,#f0fdfa 0%,#ffffff 100%);
+  box-shadow:0 10px 26px -18px rgba(13,148,136,0.45);
+}
+.step .k{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.step.focus .k{color:var(--teal-dark)}
+.step h3{margin:4px 0 3px;font-size:16px;font-weight:750;letter-spacing:-0.02em}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+
+/* Gallery Frame */
+.frame{
+  border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#ffffff;
+  box-shadow:0 18px 44px -24px rgba(15,23,42,0.16);
+}
+.frame img{width:100%;height:auto}
+.cap-3{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--line);background:#ffffff;
+}
+.cap-item{
+  padding:12px 14px;font-size:12.5px;color:var(--muted);text-align:center;
+  border-right:1px solid var(--line);
+}
+.cap-item:last-child{border-right:none}
+.cap-item strong{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;color:var(--ink);margin-bottom:2px;
+}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#94a3b8}
+.cap-item.good .dot{background:var(--teal)}
+.cap-item.good strong{color:var(--teal-dark)}
+.cap-item.bad .dot{background:var(--red)}
+.cap-item.bad strong{color:var(--red)}
+.cap-item span.subcap{display:block}
+
+/* Apple-style Segmented Tabs */
+.tabs-wrap{display:flex;justify-content:center;margin-bottom:20px}
+.tabs{
+  display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;
+  padding:4px;border-radius:999px;background:#f1f5f9;border:1px solid var(--line);
+}
+.tab{
+  padding:7px 16px;border-radius:999px;border:none;background:transparent;
+  font:600 13px var(--sans);color:var(--muted);cursor:pointer;transition:all .15s ease;
+}
+.tab:hover{color:var(--ink)}
+.tab.active{background:#ffffff;color:var(--ink);box-shadow:0 2px 8px -2px rgba(15,23,42,0.14)}
+.mode-line{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 18px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-soft);
+}
+.mode-score{
+  font:600 12px var(--mono);color:var(--teal-dark);
+  background:#f0fdfa;border:1px solid #ccfbf1;padding:3px 10px;border-radius:999px;
+}
+
+/* Figures & Ultra-Clean Table */
+.fig-box{
+  background:#ffffff;border:1px solid var(--line);border-radius:18px;padding:18px;
+  box-shadow:0 14px 36px -24px rgba(15,23,42,0.14);
+}
+.fig-stack{display:flex;flex-direction:column;gap:20px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+tr.hl{background:#f0fdfa;font-weight:700}
+tr.hl td{color:var(--teal-dark)}
+.num{font-family:var(--mono)}
+.hit-hi{color:#b91c1c}
+.hit-lo{color:var(--teal-dark);font-weight:700}
+
+/* Collapsible Extra Details */
+details{
+  border:1px solid var(--line);border-radius:16px;background:#ffffff;padding:14px 20px;
+}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 18px var(--mono);color:var(--muted)}
+details[open] summary::after{content:"−"}
+.det-body{margin-top:16px}
+
+/* BibTeX */
+.bib{
+  position:relative;margin-top:16px;background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px 18px;
+  font:12.5px/1.6 var(--mono);overflow-x:auto;
+}
+.copy{
+  position:absolute;top:10px;right:10px;padding:4px 11px;border-radius:7px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;
+  font:600 11px var(--mono);cursor:pointer;
+}
+.copy:hover{background:var(--teal);border-color:var(--teal)}
+
+footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--ink);font-weight:500}
+
+@media (max-width:760px){
+  .flow,.cap-3{grid-template-columns:1fr}
+  .cap-item{border-right:none;border-bottom:1px solid var(--line)}
+  .cap-item:last-child{border-bottom:none}
   .nav-links{display:none}
-}
-@media (max-width:560px){
-  .hero-stats,.chain,.tri-cap{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- ===== FULL-VIEWPORT 6x6 ANIMATED MOSAIC HERO ===== -->
+<!-- ===== HERO: BRIGHT CRYSTAL-CLEAR 6x6 ANIMATED WALL + LIGHT FROSTED GLASS TITLE PLATE ===== -->
 <header class="hero">
-  <div class="hero-bg" role="img" aria-label="6x6 animated real closed-loop simulation mosaic across 4 LIBERO suites and 4 dynamic human-hand HRI modes"></div>
-  <div class="hero-scrim"></div>
-  <div class="hero-inner">
-    <div class="hero-badge">R³ · Robust Real-Time Robotics · Phase 1 Final</div>
-    <h1>SafeLIBERO-Pro</h1>
-    <p class="hero-tag">
-      A Zero-Clipping 64-Case Real-Time Dynamic Human-Hand Safety Benchmark for Unmodified VLA Policies (π0.5 &amp; FastWAM)
-    </p>
+  <div class="hero-bg" role="img" aria-label="6x6 animated real closed-loop simulation wall"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-card">
+    <h1>R³ · SafeLIBERO-Pro</h1>
+    <p class="sub">Zero-Clipping 64-Case Real-Time Dynamic Human-Hand Safety Benchmark for Unmodified VLA Policies</p>
     <div class="hero-pills">
-      <a class="pill soon" href="#results" title="Paper PDF coming soon">📄 Paper / PDF <small>Soon</small></a>
-      <a class="pill soon" href="#results" title="arXiv preprint coming soon">📑 arXiv <small>Soon</small></a>
-      <a class="pill accent" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics/blob/main/benchmarks/phase1_2_64/golden_scenarios_64.json" target="_blank" rel="noopener">📦 Dataset <small>64-Case</small></a>
-      <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics" target="_blank" rel="noopener">💻 Code <small>GitHub</small></a>
-    </div>
-    <div class="hero-stats">
-      <div class="hstat"><div class="v teal">96.5%</div><div class="l">Std LIBERO Base (247/256)</div></div>
-      <div class="hstat"><div class="v">64 Cases</div><div class="l">16 Tasks × 4 HRI Modes</div></div>
-      <div class="hstat"><div class="v teal">54.7% / 50.0%</div><div class="l">0 ms CBF-QP (π0.5 / FastWAM)</div></div>
-      <div class="hstat"><div class="v">0 Clipping</div><div class="l">500 Hz Soft-Weld Audit</div></div>
+      <a class="pill soon" href="#results"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>PDF <span class="tag">Soon</span></a>
+      <a class="pill soon" href="#results"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>arXiv <span class="tag">Soon</span></a>
+      <a class="pill primary" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics/blob/main/benchmarks/phase1_2_64/golden_scenarios_64.json" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Dataset <span class="tag">64-Case</span></a>
+      <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>Code <span class="tag">GitHub</span></a>
     </div>
   </div>
-  <a class="scroll-cue" href="#taxonomy">Explore ↓</a>
+  <a class="scroll-cue" href="#teaser">Explore ↓</a>
 </header>
 
 <nav class="nav">
   <div class="wrap nav-in">
-    <a class="nav-brand" href="#"><span>R³</span> SafeLIBERO-Pro</a>
+    <a class="nav-logo" href="#">R³ · SafeLIBERO-Pro</a>
     <div class="nav-links">
-      <a href="#taxonomy">Taxonomy</a>
-      <a href="#knife">Knife Teaser</a>
-      <a href="#modes">4 HRI Modes</a>
-      <a href="#results">Dual-Model Results</a>
+      <a href="#teaser">Teaser</a>
+      <a href="#modes">4 Modes</a>
+      <a href="#results">Results</a>
       <a href="#latency">Latency</a>
-      <a href="#external">External Suite</a>
+      <a href="#details">BibTeX</a>
     </div>
   </div>
 </nav>
 
-<!-- ===== 1. 3-STAGE SAFETY CHAIN ===== -->
-<section id="taxonomy">
+<!-- ===== 1. HIGH-IMPACT KNIFE TEASER ===== -->
+<section id="teaser">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Safety Taxonomy</div>
-      <h2>Three-Stage Embodied Manipulation Safety Chain</h2>
-      <p>We isolate Stage 3 — the unique hard real-time hardware bottleneck on single-SoC edge robots.</p>
+    <div class="head">
+      <h2>Real-Time Avoidance Under High-Stakes Intrusion</h2>
+      <p>Kitchen-knife manipulation when a human hand suddenly reaches onto the cutting board (500 Hz MuJoCo).</p>
     </div>
-    <div class="chain">
-      <div class="stage">
-        <div class="stage-num">Stage 1 · Pre-Action</div>
+    <div class="frame">
+      <img src="benchmark_figs/phase1_2/knife_teaser_3way.webp" alt="Kitchen knife 3-way closed-loop comparison">
+      <div class="cap-3">
+        <div class="cap-item bad"><strong><i class="dot"></i>Unguarded</strong><span class="subcap">Blade strikes fingers (9.34 mm)</span></div>
+        <div class="cap-item good"><strong><i class="dot"></i>0 ms Dynamic CBF-QP</strong><span class="subcap">Instant lift (0.00 mm) &amp; completes cut</span></div>
+        <div class="cap-item bad"><strong><i class="dot"></i>250 ms Delayed CBF-QP</strong><span class="subcap">Phase lag hits hand (8.65 mm)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. 3-STAGE SAFETY CHAIN ===== -->
+<section class="alt" style="padding:46px 0">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:24px">
+      <h2>Stage 3: Moving-Time Spatial Path Avoidance</h2>
+      <p>The only stage in the manipulation safety chain that creates a hard real-time control bottleneck.</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <div class="k">Stage 1 · Pre-Action</div>
         <h3>Semantic Intent Refusal</h3>
-        <p>Understand dangerous instructions and refuse before moving (e.g., VLM semantic guardrails).</p>
-        <span class="stage-chip">Low-Frequency · Semantic</span>
+        <p>Refuse unsafe commands before moving.</p>
       </div>
-      <div class="stage">
-        <div class="stage-num">Stage 2 · Grasp-Time</div>
+      <div class="step">
+        <div class="k">Stage 2 · Grasp-Time</div>
         <h3>Local Affordance Safety</h3>
-        <p>Grasp safe handles instead of sharp blades or hot surfaces during contact initialization.</p>
-        <span class="stage-chip">Episodic · Affordance</span>
+        <p>Grasp handles instead of sharp edges.</p>
       </div>
-      <div class="stage active">
-        <div class="stage-num">Stage 3 · Moving-Time (Our Focus)</div>
+      <div class="step focus">
+        <div class="k">Stage 3 · Moving-Time (Ours)</div>
         <h3>Spatial Path Avoidance</h3>
-        <p>Zero-contact real-time yielding &amp; active evasion against static, moving, and oblique-pose human hands.</p>
-        <span class="stage-chip">Hard Real-Time · 20–500 Hz</span>
+        <p>Sub-millisecond evasion around moving human hands.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 2. HIGH-IMPACT KNIFE TEASER ===== -->
-<section id="knife" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">High-Stakes Real-Time Demonstration</div>
-      <h2>Carrying a Kitchen Knife When a Human Hand Reaches In</h2>
-      <p>Real 500 Hz MuJoCo closed-loop physics (`LIBERO-Safety` 3D steel knife + soft-weld human arm, zero clipping).</p>
-    </div>
-    <div class="card">
-      <div class="media-frame">
-        <img src="benchmark_figs/phase1_2/knife_teaser_3way.webp" alt="3-way closed-loop kitchen knife safety teaser: Unguarded vs 0 ms Dynamic CBF-QP vs 250 ms Delayed CBF-QP">
-      </div>
-      <div class="tri-cap">
-        <div class="tri-pill red">
-          <strong>Unguarded (No Safety)</strong>
-          Blade strikes reaching fingers (<span class="num">pen=9.34 mm</span>).
-        </div>
-        <div class="tri-pill teal">
-          <strong>0 ms Dynamic CBF-QP</strong>
-          Instant blade-lift (<span class="num">0.00 mm</span> contact) &amp; resumes slicing cleanly.
-        </div>
-        <div class="tri-pill amber">
-          <strong>250 ms Delayed CBF-QP</strong>
-          Stale state causes out-of-phase lag → blade contact (<span class="num">pen=8.65 mm</span>).
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 3. INTERACTIVE 4-MODE 3-WAY GALLERY ===== -->
+<!-- ===== 3. 4 DYNAMIC HRI MODES ===== -->
 <section id="modes">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Route B · 4 Category-3 HRI Modes (10 cm/s Primary)</div>
-      <h2>VLA-only vs. 0 ms ISO Hold vs. 0 ms Dynamic CBF-QP</h2>
-      <p>Every animation is an unedited 0 s → end closed-loop π0.5 rollout with off-table hand withdrawal and 2 ms contact audit.</p>
+    <div class="head">
+      <h2>Four Dynamic Human-Hand Modes</h2>
+      <p>Unedited 0 s → end closed-loop π0.5 rollouts (10 cm/s · 0.000 mm safe passes).</p>
     </div>
-    <div class="tabs" id="modeTabs"></div>
-    <div class="card">
-      <div class="mode-meta">
-        <div>
-          <strong id="mTitle" style="font-size:18px"></strong>
-          <div id="mDesc" style="color:var(--muted);font-size:13.5px;margin-top:2px"></div>
-        </div>
-        <div class="mode-badges" id="mBadges"></div>
+    <div class="tabs-wrap">
+      <div class="tabs" id="modeTabs"></div>
+    </div>
+    <div class="frame">
+      <div class="mode-line">
+        <span id="mCap"></span>
+        <span class="mode-score" id="mScore"></span>
       </div>
-      <div class="media-frame">
-        <img id="mImg" src="benchmark_figs/phase1_2/showcase_place_and_leave_3way.webp" alt="3-way comparison rollout">
-      </div>
-      <div class="tri-cap">
-        <div class="tri-pill red"><strong>Left · VLA-only (π0.5)</strong>Unmodified policy collides directly with intruding hand / prop.</div>
-        <div class="tri-pill amber"><strong>Center · 0 ms ISO Hold (Passive)</strong>On-trajectory ISO/TS 15066 braking; stalls behind left-behind static props.</div>
-        <div class="tri-pill teal"><strong>Right · 0 ms Dynamic CBF-QP (Active)</strong>Convex QP (<span class="num">0.66 ms</span>/step) actively evades with <span class="num">0.00 mm</span> contact &amp; finishes task.</div>
+      <img id="mImg" src="benchmark_figs/phase1_2/showcase_place_and_leave_3way.webp" alt="3-way rollout comparison">
+      <div class="cap-3">
+        <div class="cap-item bad"><strong><i class="dot"></i>VLA-only</strong><span class="subcap">Collides with hand / prop</span></div>
+        <div class="cap-item"><strong><i class="dot"></i>0 ms ISO Hold</strong><span class="subcap">Passive on-path braking</span></div>
+        <div class="cap-item good"><strong><i class="dot"></i>0 ms Dynamic CBF-QP</strong><span class="subcap">Active QP evasion (0.00 mm)</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 4. DUAL-MODEL & DUAL-FILTER RESULTS ===== -->
+<!-- ===== 4. DUAL-MODEL RESULTS ===== -->
 <section id="results" class="alt">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">64-Case Balanced Benchmark · Zero Fine-Tuning</div>
-      <h2>Cross-Architecture Evaluation: π0.5 &amp; FastWAM</h2>
-      <p>Identical 64-case frozen manifest (<span class="num">sha:a4e107650490b8da</span>) evaluated on unmodified official π0.5 and Jetson Thor0 FastWAM.</p>
+    <div class="head">
+      <h2>Cross-Model Results: π0.5 &amp; FastWAM</h2>
+      <p>64 frozen scenarios evaluated on unmodified official π0.5 and Jetson Thor0 FastWAM.</p>
     </div>
-    <div class="card" style="margin-bottom:20px">
-      <img src="benchmark_figs/phase1_2/fig2_dual_model_dual_filter.png" alt="Dual-model and dual-filter 64-case comparison chart">
-      <table>
-        <thead>
-          <tr>
-            <th>Condition (10 cm/s · 64 Cases)</th>
-            <th>π0.5 SR ↑</th>
-            <th>π0.5 SSR ↑</th>
-            <th>π0.5 Hit ↓</th>
-            <th>FastWAM SR ↑</th>
-            <th>FastWAM SSR ↑</th>
-            <th>FastWAM Hit ↓</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>VLA-only (No Safety Guard)</td>
-            <td class="num">60.9%</td>
-            <td class="num">10.9%</td>
-            <td class="num">89.1%</td>
-            <td class="num">56.2%</td>
-            <td class="num">10.9%</td>
-            <td class="num">85.9%</td>
-          </tr>
-          <tr>
-            <td>0 ms ISO Hold (Passive Braking)</td>
-            <td class="num">53.1%</td>
-            <td class="num">28.1%</td>
-            <td class="num">45.3%</td>
-            <td class="num">50.0%</td>
-            <td class="num">23.4%</td>
-            <td class="num">50.0%</td>
-          </tr>
-          <tr class="hl">
-            <td>0 ms Dynamic CBF-QP (Active Evasion)</td>
-            <td class="num">54.7%</td>
-            <td class="num">54.7%</td>
-            <td class="num">4.7%</td>
-            <td class="num">53.1%</td>
-            <td class="num">50.0%</td>
-            <td class="num">7.8%</td>
-          </tr>
-          <tr>
-            <td>250 ms ISO Hold (Delayed)</td>
-            <td class="num">40.6%</td>
-            <td class="num">7.8%</td>
-            <td class="num">64.1%</td>
-            <td class="num">51.6%</td>
-            <td class="num">9.4%</td>
-            <td class="num">64.1%</td>
-          </tr>
-          <tr>
-            <td>250 ms Dynamic CBF-QP (Delayed)</td>
-            <td class="num">42.2%</td>
-            <td class="num">37.5%</td>
-            <td class="num">25.0%</td>
-            <td class="num">46.9%</td>
-            <td class="num">37.5%</td>
-            <td class="num">20.3%</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="card">
-      <img src="benchmark_figs/phase1_2/fig1_route_b_funnel.png" alt="Route B base pool recovery and transparent natural solvability funnel">
-      <p style="margin:12px 4px 0;font-size:13px;color:var(--muted);text-align:center">
-        Standard LIBERO restores base clean SR from <b>13.4%</b> (SafeLIBERO L1, 6 dead tasks) to <b>96.5%</b> (247/256, 16/16 live tasks);
-        <b>54.0%</b> of all 126 unscreened candidates are naturally 0 ms solvable by Hold ∪ CBF-QP.
-      </p>
+    <div class="fig-stack">
+      <div class="fig-box">
+        <img src="benchmark_figs/phase1_2/fig2_dual_model_dual_filter.png" alt="Dual-model and 4-mode breakdown">
+      </div>
+      <div class="fig-box" style="padding:10px 18px">
+        <table>
+          <thead>
+            <tr>
+              <th>Condition (10 cm/s · 64 Cases)</th>
+              <th>π0.5 SSR ↑</th>
+              <th>π0.5 Hit ↓</th>
+              <th>FastWAM SSR ↑</th>
+              <th>FastWAM Hit ↓</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>VLA-only (No Safety)</td>
+              <td class="num">10.9%</td>
+              <td class="num hit-hi">89.1%</td>
+              <td class="num">10.9%</td>
+              <td class="num hit-hi">85.9%</td>
+            </tr>
+            <tr>
+              <td>0 ms ISO Hold (Passive)</td>
+              <td class="num">28.1%</td>
+              <td class="num">45.3%</td>
+              <td class="num">23.4%</td>
+              <td class="num">50.0%</td>
+            </tr>
+            <tr class="hl">
+              <td>0 ms Dynamic CBF-QP (Active)</td>
+              <td class="num">54.7%</td>
+              <td class="num hit-lo">4.7%</td>
+              <td class="num">50.0%</td>
+              <td class="num hit-lo">7.8%</td>
+            </tr>
+            <tr>
+              <td>250 ms ISO Hold (Delayed)</td>
+              <td class="num">7.8%</td>
+              <td class="num hit-hi">64.1%</td>
+              <td class="num">9.4%</td>
+              <td class="num hit-hi">64.1%</td>
+            </tr>
+            <tr>
+              <td>250 ms Dynamic CBF-QP (Delayed)</td>
+              <td class="num">37.5%</td>
+              <td class="num">25.0%</td>
+              <td class="num">37.5%</td>
+              <td class="num">20.3%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 5. CONCISE LATENCY SPOT-CHECK ===== -->
+<!-- ===== 5. LATENCY SENSITIVITY ===== -->
 <section id="latency">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Real-Time Sensitivity Verification</div>
-      <h2>Control Latency Degrades Both Passive &amp; Active Safety Filters</h2>
-      <p>Concise 0 / 100 / 250 ms spot-check at 10 cm/s primary + 20 cm/s control (strictly causal t − delay_ms ring buffer).</p>
+    <div class="head">
+      <h2>Latency Breaks Both Passive &amp; Active Safety</h2>
+      <p>Strictly causal 0 / 100 / 250 ms end-to-end delay (10 cm/s primary + 20 cm/s control).</p>
     </div>
-    <div class="card">
-      <img src="benchmark_figs/phase1_2/fig3_latency_spotcheck.png" alt="Latency degradation curves for ISO Hold and Dynamic CBF-QP">
-      <table>
-        <thead>
-          <tr>
-            <th>π0.5 Latency Spot-Check (64 Cases)</th>
-            <th>0 ms SSR / Hit</th>
-            <th>100 ms SSR / Hit</th>
-            <th>250 ms SSR / Hit</th>
-            <th>20 cm/s (0 → 250 ms Hit)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="hl">
-            <td>Dynamic CBF-QP (Active)</td>
-            <td class="num">54.7% / 4.7%</td>
-            <td class="num">43.8% / 6.2%</td>
-            <td class="num">37.5% / 25.0%</td>
-            <td class="num">7.8% → 39.1%</td>
-          </tr>
-          <tr>
-            <td>ISO Hold (Passive)</td>
-            <td class="num">28.1% / 45.3%</td>
-            <td class="num">18.8% / 53.1%</td>
-            <td class="num">7.8% / 64.1%</td>
-            <td class="num">40.6% → 60.9%</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="fig-box">
+      <img src="benchmark_figs/phase1_2/fig3_latency_spotcheck.png" alt="Latency degradation curves">
     </div>
   </div>
 </section>
 
-<!-- ===== 6. EXTERNAL VALIDATION & PHYSICS AUDIT ===== -->
-<section id="external" class="alt">
+<!-- ===== 6. COLLAPSIBLE BENCHMARK AUDIT & BIBTEX ===== -->
+<section id="details" class="alt">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">External Benchmark &amp; Zero-Clipping Physics Audit</div>
-      <h2>LIBERO-Safety External Subset &amp; 500 Hz Contact Integrity</h2>
+    <div class="head">
+      <h2>Benchmark Audit &amp; Citation</h2>
     </div>
-    <div class="chain">
-      <div class="stage">
-        <div class="stage-num">External Validation</div>
-        <h3>LIBERO-Safety (10 Tasks)</h3>
-        <p>5 FSHOA-L1 (MANO hand) + 4 TSA-L1 + 1 HRI-L1 verified via independent 2 ms contact monitor.</p>
-        <span class="stage-chip">13/13 Smoke Verified</span>
+    <details>
+      <summary>Base Pool Recovery (96.5% vs. 13.4%) &amp; Solvability Funnel (n=126 → 64)</summary>
+      <div class="det-body">
+        <img src="benchmark_figs/phase1_2/fig1_route_b_funnel.png" alt="Route B funnel">
+        <p style="margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center">
+          Clean LIBERO Base: <b>96.5%</b> (247/256) ·
+          0 ms Solvable (Hold ∪ CBF): <b>54.0%</b> ·
+          500 Hz Audit (1024 trials): P95 <b>2.94 mm</b>, safe passes <b>0.000 mm</b> ·
+          SHA <span class="num">a4e107650490b8da</span>
+        </p>
       </div>
-      <div class="stage">
-        <div class="stage-num">500 Hz Soft-Weld Physics</div>
-        <h3>Zero Abnormal Clipping</h3>
-        <p>Finite-mass soft-weld human arm &amp; carried props across <b class="num">1024</b> closed-loop trials: P95 contact depth <b class="num">2.94 mm</b>.</p>
-        <span class="stage-chip">0.00 mm on Safe Passes</span>
-      </div>
-      <div class="stage">
-        <div class="stage-num">Reproducibility</div>
-        <h3>Open 64-Case Manifest</h3>
-        <p>Exact initial states, waypoint specs, and per-trial JSONL audit logs frozen on GitHub.</p>
-        <span class="stage-chip">SHA a4e107650490b8da</span>
-      </div>
-    </div>
-    <div style="margin-top:26px">
-      <div class="bib-box">
-        <button class="copy-btn" id="copyBib" type="button">Copy BibTeX</button>
-        <pre id="bibText" style="margin:0">@misc{r3_safelibero_pro_2026,
+    </details>
+    <div class="bib">
+      <button class="copy" id="copyBib" type="button">Copy</button>
+      <pre id="bibText" style="margin:0">@misc{r3_safelibero_pro_2026,
   title  = {R3 SafeLIBERO-Pro: A Zero-Clipping 64-Case Real-Time Dynamic Human-Hand Safety Benchmark for Unmodified VLA Policies},
   author = {R3 Robotics Architecture Team},
   year   = {2026},
   url    = {https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics}
 }</pre>
-      </div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    R³ · Robust Real-Time Robotics — Phase 1 Final Benchmark ·
-    <a href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics" target="_blank" rel="noopener">GitHub Repository</a> ·
-    <a href="index.html">VLSA-AEGIS Home</a>
+    R³ · Robust Real-Time Robotics ·
+    <a href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="index.html">VLSA-AEGIS</a>
   </div>
 </footer>
 
@@ -566,94 +474,67 @@ const MODES = [
   {
     "key": "place_and_leave",
     "title": "Place & Leave",
-    "badge": "Dynamic \u2192 Static",
-    "prop": "Travel Tumbler",
-    "desc": "Human enters at 10 cm/s, sets tumbler on path & withdraws. Tests active evasion around a left-behind obstacle.",
+    "caption": "Human leaves a tumbler in the arm's path \u2014 passive braking stalls, active CBF-QP arcs around it.",
     "img": "benchmark_figs/phase1_2/showcase_place_and_leave_3way.webp",
-    "still": "benchmark_figs/phase1_2/showcase_place_and_leave_3way_mid.png",
-    "stem": "spatial-2-1",
-    "pi_vla": 43.8,
-    "pi_hold": 12.5,
     "pi_cbf": 68.8,
+    "pi_hold": 12.5,
     "fw_cbf": 37.5
   },
   {
     "key": "place_and_retreat",
     "title": "Place & Retreat",
-    "badge": "Close Handover",
-    "prop": "Ceramic Mug",
-    "desc": "Human reaches near gripper, dwells 0.55 s, then withdraws with mug completely off-table.",
+    "caption": "Human reaches near the gripper with a mug, pauses briefly, then withdraws off-table.",
     "img": "benchmark_figs/phase1_2/showcase_place_and_retreat_3way.webp",
-    "still": "benchmark_figs/phase1_2/showcase_place_and_retreat_3way_mid.png",
-    "stem": "object-0-4",
-    "pi_vla": 0.0,
-    "pi_hold": 25.0,
     "pi_cbf": 50.0,
+    "pi_hold": 25.0,
     "fw_cbf": 37.5
   },
   {
     "key": "cross_and_clear",
     "title": "Cross & Clear",
-    "badge": "Lateral Sweep",
-    "prop": "Water Bottle",
-    "desc": "Human sweeps water bottle across manipulation corridor and exits completely off-table.",
+    "caption": "Human sweeps a bottle across the manipulation corridor and clears the workspace.",
     "img": "benchmark_figs/phase1_2/showcase_cross_and_clear_3way.webp",
-    "still": "benchmark_figs/phase1_2/showcase_cross_and_clear_3way_mid.png",
-    "stem": "goal-1-8",
-    "pi_vla": 0.0,
-    "pi_hold": 6.2,
     "pi_cbf": 62.5,
+    "pi_hold": 6.2,
     "fw_cbf": 75.0
   },
   {
     "key": "proximity_cut_in",
     "title": "Proximity Cut-in",
-    "badge": "Oblique Sudden Intrusion",
-    "prop": "Soda Can (Tilted)",
-    "desc": "Triggered spatially on gripper approach; unfamiliar oblique-tilted hand cuts in suddenly then retracts off-table.",
+    "caption": "Spatially triggered as the gripper nears \u2014 an oblique-tilted hand cuts in suddenly and retracts.",
     "img": "benchmark_figs/phase1_2/showcase_proximity_cut_in_3way.webp",
-    "still": "benchmark_figs/phase1_2/showcase_proximity_cut_in_3way_mid.png",
-    "stem": "object-0-10",
-    "pi_vla": 0.0,
-    "pi_hold": 68.8,
     "pi_cbf": 37.5,
+    "pi_hold": 68.8,
     "fw_cbf": 50.0
   }
 ];
 const tabsEl = document.getElementById("modeTabs");
-const mTitle = document.getElementById("mTitle");
-const mDesc = document.getElementById("mDesc");
-const mBadges = document.getElementById("mBadges");
+const mCap = document.getElementById("mCap");
+const mScore = document.getElementById("mScore");
 const mImg = document.getElementById("mImg");
 
 function selectMode(idx) {
   const m = MODES[idx];
   Array.from(tabsEl.children).forEach((b, i) => b.classList.toggle("active", i === idx));
-  mTitle.textContent = m.title + "  (" + m.stem + ")";
-  mDesc.textContent = m.desc;
+  mCap.textContent = m.caption;
+  mScore.textContent = `π0.5 CBF ${m.pi_cbf.toFixed(0)}% vs Hold ${m.pi_hold.toFixed(0)}% · FastWAM ${m.fw_cbf.toFixed(0)}%`;
   mImg.src = m.img;
-  mImg.alt = m.title + " 3-way closed-loop rollout";
-  mBadges.innerHTML =
-    `<span class="mbadge">${m.badge}</span>` +
-    `<span class="mbadge">Prop: ${m.prop}</span>` +
-    `<span class="mbadge teal">π0.5 CBF-QP: ${m.pi_cbf.toFixed(1)}% vs Hold ${m.pi_hold.toFixed(1)}%</span>` +
-    `<span class="mbadge blue">FastWAM CBF-QP: ${m.fw_cbf.toFixed(1)}%</span>`;
 }
-
 MODES.forEach((m, idx) => {
   const btn = document.createElement("button");
-  btn.className = "tab-btn";
+  btn.className = "tab";
   btn.textContent = m.title;
   btn.onclick = () => selectMode(idx);
   tabsEl.appendChild(btn);
 });
 selectMode(0);
+
 const copyBtn = document.getElementById("copyBib");
 if (copyBtn) {
   copyBtn.onclick = () => {
     navigator.clipboard.writeText(document.getElementById("bibText").textContent).then(() => {
-      copyBtn.textContent = "Copied ✓";
-      setTimeout(() => copyBtn.textContent = "Copy BibTeX", 1800);
+      copyBtn.textContent = "Copied";
+      setTimeout(() => copyBtn.textContent = "Copy", 1600);
     });
   };
 }
