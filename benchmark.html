@@ -279,7 +279,7 @@ footer{padding:34px 0;text-align:center;color:#64748b;font-size:13px;border-top:
     <div class="hero-stats">
       <div class="hstat"><div class="v teal">96.5%</div><div class="l">Std LIBERO Base (247/256)</div></div>
       <div class="hstat"><div class="v">64 Cases</div><div class="l">16 Tasks × 4 HRI Modes</div></div>
-      <div class="hstat"><div class="v teal">54.7% / 47.7%</div><div class="l">0 ms CBF-QP (π0.5 / FastWAM)</div></div>
+      <div class="hstat"><div class="v teal">54.7% / 50.0%</div><div class="l">0 ms CBF-QP (π0.5 / FastWAM)</div></div>
       <div class="hstat"><div class="v">0 Clipping</div><div class="l">500 Hz Soft-Weld Audit</div></div>
     </div>
   </div>
@@ -407,9 +407,9 @@ footer{padding:34px 0;text-align:center;color:#64748b;font-size:13px;border-top:
             <th>π0.5 SR ↑</th>
             <th>π0.5 SSR ↑</th>
             <th>π0.5 Hit ↓</th>
-            <th>FastWAM (44/64) SR ↑</th>
-            <th>FastWAM (44/64) SSR ↑</th>
-            <th>FastWAM (44/64) Hit ↓</th>
+            <th>FastWAM SR ↑</th>
+            <th>FastWAM SSR ↑</th>
+            <th>FastWAM Hit ↓</th>
           </tr>
         </thead>
         <tbody>
@@ -418,45 +418,45 @@ footer{padding:34px 0;text-align:center;color:#64748b;font-size:13px;border-top:
             <td class="num">60.9%</td>
             <td class="num">10.9%</td>
             <td class="num">89.1%</td>
-            <td class="num">60.0%</td>
-            <td class="num">15.6%</td>
-            <td class="num">80.0%</td>
+            <td class="num">56.2%</td>
+            <td class="num">10.9%</td>
+            <td class="num">85.9%</td>
           </tr>
           <tr>
             <td>0 ms ISO Hold (Passive Braking)</td>
             <td class="num">53.1%</td>
             <td class="num">28.1%</td>
             <td class="num">45.3%</td>
-            <td class="num">38.6%</td>
-            <td class="num">11.4%</td>
-            <td class="num">56.8%</td>
+            <td class="num">50.0%</td>
+            <td class="num">23.4%</td>
+            <td class="num">50.0%</td>
           </tr>
           <tr class="hl">
             <td>0 ms Dynamic CBF-QP (Active Evasion)</td>
             <td class="num">54.7%</td>
             <td class="num">54.7%</td>
             <td class="num">4.7%</td>
+            <td class="num">53.1%</td>
             <td class="num">50.0%</td>
-            <td class="num">47.7%</td>
-            <td class="num">6.8%</td>
+            <td class="num">7.8%</td>
           </tr>
           <tr>
             <td>250 ms ISO Hold (Delayed)</td>
             <td class="num">40.6%</td>
             <td class="num">7.8%</td>
             <td class="num">64.1%</td>
-            <td class="num">43.2%</td>
-            <td class="num">6.8%</td>
-            <td class="num">61.4%</td>
+            <td class="num">51.6%</td>
+            <td class="num">9.4%</td>
+            <td class="num">64.1%</td>
           </tr>
           <tr>
             <td>250 ms Dynamic CBF-QP (Delayed)</td>
             <td class="num">42.2%</td>
             <td class="num">37.5%</td>
             <td class="num">25.0%</td>
-            <td class="num">52.3%</td>
-            <td class="num">45.5%</td>
-            <td class="num">18.2%</td>
+            <td class="num">46.9%</td>
+            <td class="num">37.5%</td>
+            <td class="num">20.3%</td>
           </tr>
         </tbody>
       </table>
@@ -529,7 +529,7 @@ footer{padding:34px 0;text-align:center;color:#64748b;font-size:13px;border-top:
       <div class="stage">
         <div class="stage-num">500 Hz Soft-Weld Physics</div>
         <h3>Zero Abnormal Clipping</h3>
-        <p>Finite-mass soft-weld human arm &amp; carried props across <b class="num">925</b> closed-loop trials: P95 contact depth <b class="num">2.94 mm</b>.</p>
+        <p>Finite-mass soft-weld human arm &amp; carried props across <b class="num">1024</b> closed-loop trials: P95 contact depth <b class="num">2.94 mm</b>.</p>
         <span class="stage-chip">0.00 mm on Safe Passes</span>
       </div>
       <div class="stage">
@@ -617,7 +617,7 @@ const MODES = [
     "pi_vla": 0.0,
     "pi_hold": 68.8,
     "pi_cbf": 37.5,
-    "fw_cbf": 0.0
+    "fw_cbf": 50.0
   }
 ];
 const tabsEl = document.getElementById("modeTabs");
