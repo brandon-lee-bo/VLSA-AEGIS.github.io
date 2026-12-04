@@ -7,7 +7,7 @@
 <title>R³ · SafeLIBERO-Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff;
@@ -19,160 +19,197 @@
   --teal:#0d9488;
   --teal-dark:#0f766e;
   --red:#dc2626;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 
-/* ===== CRYSTAL-CLEAR BRIGHT 6x6 ANIMATED MOSAIC HERO ===== */
+/* ===== FLAGSHIP FULL-HD 1920x1200 6x6 VIDEO HERO (BOXLESS EDITORIAL) ===== */
 .hero{
   position:relative;
   height:100vh;
-  min-height:600px;
-  max-height:960px;
+  min-height:620px;
+  max-height:1020px;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:#e2e8f0;
+  background:#0f172a;
 }
-.hero-bg{
+.hero-video{
   position:absolute;
   inset:0;
-  background:url("benchmark_figs/phase1_2/hero_mosaic_6x6.webp?v=2") center/cover no-repeat;
-  filter:brightness(1.06) contrast(1.05) saturate(1.12);
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:contrast(1.04) saturate(1.08);
   z-index:0;
 }
-/* Featherlight edge framing ONLY — zero black veil so every single tile stays bright & clear */
-.hero-vignette{
+/* Soft feathered radial contrast halo ONLY behind the center text — outer 70% stays 100% vivid HD video */
+.hero-halo{
   position:absolute;
   inset:0;
-  background:radial-gradient(ellipse 75% 70% at 50% 50%, rgba(15,23,42,0.0) 45%, rgba(15,23,42,0.16) 100%);
   z-index:1;
   pointer-events:none;
+  background:radial-gradient(ellipse 54% 38% at 50% 49%,
+    rgba(7,11,22,0.72) 0%,
+    rgba(7,11,22,0.48) 46%,
+    rgba(7,11,22,0.10) 78%,
+    rgba(7,11,22,0.0) 100%);
 }
-/* Compact bright Apple-style frosted-glass plate ONLY behind Title + 1-line Subtitle + 4 Pills */
-.hero-card{
+.hero-inner{
   position:relative;
   z-index:2;
-  width:min(92vw,720px);
-  padding:clamp(28px,4vw,44px) clamp(24px,4.5vw,50px);
-  border-radius:28px;
+  max-width:860px;
+  padding:0 24px;
   text-align:center;
-  color:var(--ink);
-  background:rgba(255,255,255,0.82);
-  border:1px solid rgba(255,255,255,0.95);
-  backdrop-filter:blur(18px) saturate(1.45);
-  -webkit-backdrop-filter:blur(18px) saturate(1.45);
-  box-shadow:0 24px 64px -18px rgba(15,23,42,0.28), 0 2px 6px rgba(15,23,42,0.06);
+  color:#ffffff;
 }
-.hero-card h1{
+.eyebrow-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 16px;
+  border-radius:999px;
+  font:600 11px var(--mono);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.95);
+  background:rgba(15,23,42,0.45);
+  border:1px solid rgba(255,255,255,0.28);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  margin-bottom:18px;
+}
+.eyebrow-pill i{width:6px;height:6px;border-radius:50%;background:#2dd4bf;display:inline-block;box-shadow:0 0 10px #2dd4bf}
+.hero-inner h1{
   margin:0;
-  font-size:clamp(34px,5.2vw,60px);
-  line-height:1.05;
-  font-weight:900;
+  font-size:clamp(46px,6.8vw,84px);
+  line-height:1.0;
+  font-weight:800;
   letter-spacing:-0.045em;
-  color:var(--ink);
+  color:#ffffff;
+  text-shadow:0 2px 14px rgba(0,0,0,0.52), 0 14px 44px rgba(0,0,0,0.48);
 }
-.hero-card .sub{
-  margin:12px auto 0;
-  max-width:50ch;
-  font-size:clamp(14.5px,1.55vw,17.5px);
+.hero-inner h1 .serif-amp{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:400;
+  color:#99f6e4;
+  padding:0 0.04em;
+}
+.hero-inner .sub{
+  margin:18px auto 0;
+  max-width:52ch;
+  font-size:clamp(16px,1.8vw,21px);
   font-weight:500;
-  line-height:1.48;
-  color:var(--ink-soft);
+  line-height:1.45;
+  color:rgba(255,255,255,0.95);
+  text-shadow:0 2px 14px rgba(0,0,0,0.62);
 }
 .hero-pills{
-  margin-top:24px;
+  margin-top:30px;
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
-  gap:10px;
+  gap:11px;
 }
 .pill{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:9px 18px;border-radius:999px;
-  font-size:13.5px;font-weight:600;letter-spacing:-0.01em;
-  color:var(--ink);
-  background:rgba(255,255,255,0.92);
-  border:1px solid rgba(15,23,42,0.14);
-  box-shadow:0 1px 2px rgba(15,23,42,0.05);
-  transition:all .16s ease;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:999px;
+  font-size:14px;font-weight:600;letter-spacing:-0.01em;
+  color:#ffffff;
+  background:rgba(15,23,42,0.52);
+  border:1px solid rgba(255,255,255,0.32);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 8px 24px -10px rgba(0,0,0,0.45);
+  transition:all .18s cubic-bezier(.2,.8,.2,1);
 }
-.pill:hover{background:#ffffff;border-color:var(--ink);transform:translateY(-1.5px);box-shadow:0 6px 16px -6px rgba(15,23,42,0.2)}
-.pill.primary{background:var(--ink);color:#ffffff;border-color:var(--ink)}
-.pill.primary:hover{background:#1e293b;border-color:#1e293b}
-.pill.soon{color:var(--muted);background:rgba(255,255,255,0.68);border-color:rgba(15,23,42,0.1);cursor:default}
-.pill.soon:hover{transform:none;box-shadow:0 1px 2px rgba(15,23,42,0.05);border-color:rgba(15,23,42,0.1)}
-.pill .tag{font:500 11px var(--mono);opacity:.68}
+.pill:hover{background:rgba(255,255,255,0.22);border-color:#ffffff;transform:translateY(-2px)}
+.pill.primary{background:#ffffff;color:#0f172a;border-color:#ffffff}
+.pill.primary:hover{background:#f1f5f9;transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(0,0,0,0.5)}
+.pill.soon{opacity:.82;cursor:default}
+.pill.soon:hover{transform:none;background:rgba(15,23,42,0.52);border-color:rgba(255,255,255,0.32)}
+.pill .tag{font:500 11px var(--mono);opacity:.70}
 
-.scroll-cue{
-  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;
-  padding:6px 14px;border-radius:999px;
-  background:rgba(255,255,255,0.86);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,0.95);
-  box-shadow:0 6px 18px -6px rgba(15,23,42,0.22);
-  color:var(--ink);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+.scroll-down{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#ffffff;
+  background:rgba(15,23,42,0.38);
+  border:1px solid rgba(255,255,255,0.28);
+  backdrop-filter:blur(10px);
+  animation:bob 2.2s ease-in-out infinite;
+  transition:background .16s ease;
 }
+.scroll-down:hover{background:rgba(15,23,42,0.68)}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
 
 /* Minimal Sticky Nav */
 .nav{
   position:sticky;top:0;z-index:40;
-  background:rgba(255,255,255,0.9);
+  background:rgba(255,255,255,0.92);
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
-.nav-in{height:52px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-weight:800;font-size:14.5px;letter-spacing:-0.025em}
-.nav-links{display:flex;gap:24px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.nav-in{height:54px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:800;font-size:15px;letter-spacing:-0.025em}
+.nav-links{display:flex;gap:26px;font-size:13.5px;font-weight:500;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
 
 /* Clean Spacious Sections */
-section{padding:64px 0}
+section{padding:68px 0}
 section.alt{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.head{text-align:center;max-width:640px;margin:0 auto 30px}
-.head h2{margin:0 0 6px;font-size:clamp(22px,2.8vw,32px);font-weight:800;letter-spacing:-0.035em;color:var(--ink)}
-.head p{margin:0;color:var(--muted);font-size:14.5px}
+.head{text-align:center;max-width:680px;margin:0 auto 32px}
+.head .sec-k{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:8px}
+.head h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-0.035em;color:var(--ink)}
+.head p{margin:0;color:var(--muted);font-size:15px}
 
-/* Ultra-clean 3-Stage Progression Strip */
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.step{
-  padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:#ffffff;
+/* Apple-style Segmented Tabs */
+.tabs-wrap{display:flex;justify-content:center;margin-bottom:22px}
+.tabs{
+  display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;
+  padding:4px;border-radius:999px;background:#f1f5f9;border:1px solid var(--line);
 }
-.step.focus{
-  border:1.5px solid var(--teal);
-  background:linear-gradient(135deg,#f0fdfa 0%,#ffffff 100%);
-  box-shadow:0 10px 26px -18px rgba(13,148,136,0.45);
+.tab{
+  padding:8px 18px;border-radius:999px;border:none;background:transparent;
+  font:600 13.5px var(--sans);color:var(--muted);cursor:pointer;transition:all .15s ease;
 }
-.step .k{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.step.focus .k{color:var(--teal-dark)}
-.step h3{margin:4px 0 3px;font-size:16px;font-weight:750;letter-spacing:-0.02em}
-.step p{margin:0;font-size:13px;color:var(--muted)}
+.tab:hover{color:var(--ink)}
+.tab.active{background:#ffffff;color:var(--ink);box-shadow:0 2px 10px -2px rgba(15,23,42,0.14)}
 
-/* Gallery Frame */
-.frame{
-  border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#ffffff;
-  box-shadow:0 18px 44px -24px rgba(15,23,42,0.16);
+/* HD Video Showcase Frame */
+.stage{
+  border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#ffffff;
+  box-shadow:0 20px 50px -26px rgba(15,23,42,0.18);
 }
-.frame img{width:100%;height:auto}
+.stage-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 20px;border-bottom:1px solid var(--line);background:#ffffff;
+}
+.stage-task{font-size:14px;font-weight:600;color:var(--ink)}
+.stage-task span{font-weight:400;color:var(--muted);margin-left:6px}
+.stage-desc{font-size:13px;color:var(--muted);margin-top:2px}
+.mode-score{
+  font:600 12px var(--mono);color:var(--teal-dark);white-space:nowrap;
+  background:#f0fdfa;border:1px solid #ccfbf1;padding:5px 12px;border-radius:999px;
+}
+.stage video{width:100%;height:auto;background:#f1f5f9}
 .cap-3{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   border-top:1px solid var(--line);background:#ffffff;
 }
-.cap-item{
-  padding:12px 14px;font-size:12.5px;color:var(--muted);text-align:center;
-  border-right:1px solid var(--line);
-}
+.cap-item{padding:13px 16px;font-size:12.5px;color:var(--muted);text-align:center;border-right:1px solid var(--line)}
 .cap-item:last-child{border-right:none}
-.cap-item strong{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:13px;color:var(--ink);margin-bottom:2px;
-}
+.cap-item strong{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);margin-bottom:2px}
 .dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#94a3b8}
 .cap-item.good .dot{background:var(--teal)}
 .cap-item.good strong{color:var(--teal-dark)}
@@ -180,33 +217,25 @@ section.alt{background:var(--alt);border-top:1px solid var(--line);border-bottom
 .cap-item.bad strong{color:var(--red)}
 .cap-item span.subcap{display:block}
 
-/* Apple-style Segmented Tabs */
-.tabs-wrap{display:flex;justify-content:center;margin-bottom:20px}
-.tabs{
-  display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;
-  padding:4px;border-radius:999px;background:#f1f5f9;border:1px solid var(--line);
+/* Ultra-clean 3-Stage Progression Strip */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:#ffffff}
+.step.focus{
+  border:1.5px solid var(--teal);
+  background:linear-gradient(135deg,#f0fdfa 0%,#ffffff 100%);
+  box-shadow:0 12px 28px -18px rgba(13,148,136,0.42);
 }
-.tab{
-  padding:7px 16px;border-radius:999px;border:none;background:transparent;
-  font:600 13px var(--sans);color:var(--muted);cursor:pointer;transition:all .15s ease;
-}
-.tab:hover{color:var(--ink)}
-.tab.active{background:#ffffff;color:var(--ink);box-shadow:0 2px 8px -2px rgba(15,23,42,0.14)}
-.mode-line{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-  padding:13px 18px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-soft);
-}
-.mode-score{
-  font:600 12px var(--mono);color:var(--teal-dark);
-  background:#f0fdfa;border:1px solid #ccfbf1;padding:3px 10px;border-radius:999px;
-}
+.step .k{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.step.focus .k{color:var(--teal-dark)}
+.step h3{margin:5px 0 4px;font-size:16.5px;font-weight:750;letter-spacing:-0.02em}
+.step p{margin:0;font-size:13.5px;color:var(--muted)}
 
 /* Figures & Ultra-Clean Table */
 .fig-box{
-  background:#ffffff;border:1px solid var(--line);border-radius:18px;padding:18px;
-  box-shadow:0 14px 36px -24px rgba(15,23,42,0.14);
+  background:#ffffff;border:1px solid var(--line);border-radius:20px;padding:20px;
+  box-shadow:0 16px 40px -26px rgba(15,23,42,0.14);
 }
-.fig-stack{display:flex;flex-direction:column;gap:20px}
+.fig-stack{display:flex;flex-direction:column;gap:22px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left}
@@ -219,9 +248,7 @@ tr.hl td{color:var(--teal-dark)}
 .hit-lo{color:var(--teal-dark);font-weight:700}
 
 /* Collapsible Extra Details */
-details{
-  border:1px solid var(--line);border-radius:16px;background:#ffffff;padding:14px 20px;
-}
+details{border:1px solid var(--line);border-radius:16px;background:#ffffff;padding:15px 20px}
 summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:600 18px var(--mono);color:var(--muted)}
@@ -230,17 +257,17 @@ details[open] summary::after{content:"−"}
 
 /* BibTeX */
 .bib{
-  position:relative;margin-top:16px;background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px 18px;
+  position:relative;margin-top:16px;background:#0f172a;color:#e2e8f0;border-radius:14px;padding:18px 20px;
   font:12.5px/1.6 var(--mono);overflow-x:auto;
 }
 .copy{
-  position:absolute;top:10px;right:10px;padding:4px 11px;border-radius:7px;
+  position:absolute;top:12px;right:12px;padding:5px 12px;border-radius:7px;
   background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;
   font:600 11px var(--mono);cursor:pointer;
 }
 .copy:hover{background:var(--teal);border-color:var(--teal)}
 
-footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 footer a{color:var(--ink);font-weight:500}
 
 @media (max-width:760px){
@@ -253,29 +280,32 @@ footer a{color:var(--ink);font-weight:500}
 </head>
 <body>
 
-<!-- ===== HERO: BRIGHT CRYSTAL-CLEAR 6x6 ANIMATED WALL + LIGHT FROSTED GLASS TITLE PLATE ===== -->
+<!-- ===== HERO: CRISP FULL-HD 1920x1200 6x6 VIDEO WALL + BOXLESS EDITORIAL OVERLAY ===== -->
 <header class="hero">
-  <div class="hero-bg" role="img" aria-label="6x6 animated real closed-loop simulation wall"></div>
-  <div class="hero-vignette"></div>
-  <div class="hero-card">
-    <h1>R³ · SafeLIBERO-Pro</h1>
-    <p class="sub">Zero-Clipping 64-Case Real-Time Dynamic Human-Hand Safety Benchmark for Unmodified VLA Policies</p>
+  <video class="hero-video" autoplay loop muted playsinline preload="auto" poster="benchmark_figs/phase1_2/hero_mosaic_6x6_hd_poster.jpg">
+    <source src="benchmark_figs/phase1_2/hero_mosaic_6x6_hd.mp4" type="video/mp4">
+  </video>
+  <div class="hero-halo"></div>
+  <div class="hero-inner">
+    <div class="eyebrow-pill"><i></i>Robust Real-Time Robotics</div>
+    <h1>R³ <span class="serif-amp">·</span> SafeLIBERO-Pro</h1>
+    <p class="sub">Real-Time Dynamic Human-Hand Safety Benchmark for Unmodified VLA Policies</p>
     <div class="hero-pills">
-      <a class="pill soon" href="#results"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>PDF <span class="tag">Soon</span></a>
+      <a class="pill soon" href="#results"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Paper <span class="tag">Soon</span></a>
       <a class="pill soon" href="#results"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>arXiv <span class="tag">Soon</span></a>
       <a class="pill primary" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics/blob/main/benchmarks/phase1_2_64/golden_scenarios_64.json" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Dataset <span class="tag">64-Case</span></a>
       <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>Code <span class="tag">GitHub</span></a>
     </div>
   </div>
-  <a class="scroll-cue" href="#teaser">Explore ↓</a>
+  <a class="scroll-down" href="#modes" aria-label="Scroll to benchmark showcase"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
 </header>
 
 <nav class="nav">
   <div class="wrap nav-in">
     <a class="nav-logo" href="#">R³ · SafeLIBERO-Pro</a>
     <div class="nav-links">
-      <a href="#teaser">Teaser</a>
-      <a href="#modes">4 Modes</a>
+      <a href="#modes">4 HRI Modes</a>
+      <a href="#stage3">Scope</a>
       <a href="#results">Results</a>
       <a href="#latency">Latency</a>
       <a href="#details">BibTeX</a>
@@ -283,30 +313,44 @@ footer a{color:var(--ink);font-weight:500}
   </div>
 </nav>
 
-<!-- ===== 1. HIGH-IMPACT KNIFE TEASER ===== -->
-<section id="teaser">
+<!-- ===== 1. HD 4-MODE REAL CLOSED-LOOP SHOWCASE ===== -->
+<section id="modes">
   <div class="wrap">
     <div class="head">
-      <h2>Real-Time Avoidance Under High-Stakes Intrusion</h2>
-      <p>Kitchen-knife manipulation when a human hand suddenly reaches onto the cutting board (500 Hz MuJoCo).</p>
+      <div class="sec-k">Real Closed-Loop Rollouts</div>
+      <h2>Four Dynamic Human-Hand Intrusion Modes</h2>
+      <p>Unedited standard LIBERO tasks with official π0.5 (10 cm/s human speed · 500 Hz zero-clipping MuJoCo).</p>
     </div>
-    <div class="frame">
-      <img src="benchmark_figs/phase1_2/knife_teaser_3way.webp" alt="Kitchen knife 3-way closed-loop comparison">
+    <div class="tabs-wrap">
+      <div class="tabs" id="modeTabs"></div>
+    </div>
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <div class="stage-task" id="mTask"></div>
+          <div class="stage-desc" id="mCap"></div>
+        </div>
+        <span class="mode-score" id="mScore"></span>
+      </div>
+      <video id="mVid" autoplay loop muted playsinline preload="auto" poster="benchmark_figs/phase1_2/showcase_place_and_leave_hd_poster.jpg">
+        <source id="mSrc" src="benchmark_figs/phase1_2/showcase_place_and_leave_hd.mp4" type="video/mp4">
+      </video>
       <div class="cap-3">
-        <div class="cap-item bad"><strong><i class="dot"></i>Unguarded</strong><span class="subcap">Blade strikes fingers (9.34 mm)</span></div>
-        <div class="cap-item good"><strong><i class="dot"></i>0 ms Dynamic CBF-QP</strong><span class="subcap">Instant lift (0.00 mm) &amp; completes cut</span></div>
-        <div class="cap-item bad"><strong><i class="dot"></i>250 ms Delayed CBF-QP</strong><span class="subcap">Phase lag hits hand (8.65 mm)</span></div>
+        <div class="cap-item bad"><strong><i class="dot"></i>VLA-only</strong><span class="subcap">Unprotected policy collides with human hand / prop</span></div>
+        <div class="cap-item"><strong><i class="dot"></i>0 ms ISO Hold</strong><span class="subcap">Passive on-path braking stalls or gets struck</span></div>
+        <div class="cap-item good"><strong><i class="dot"></i>0 ms Dynamic CBF-QP</strong><span class="subcap">Active QP evasion (0.00 mm) &amp; finishes task</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== 2. 3-STAGE SAFETY CHAIN ===== -->
-<section class="alt" style="padding:46px 0">
+<section id="stage3" class="alt" style="padding:52px 0">
   <div class="wrap">
-    <div class="head" style="margin-bottom:24px">
-      <h2>Stage 3: Moving-Time Spatial Path Avoidance</h2>
-      <p>The only stage in the manipulation safety chain that creates a hard real-time control bottleneck.</p>
+    <div class="head" style="margin-bottom:26px">
+      <div class="sec-k">Safety Taxonomy</div>
+      <h2>Focusing on Stage 3: Moving-Time Spatial Avoidance</h2>
+      <p>Among the three manipulation safety stages, only Stage 3 creates a hard real-time control bottleneck.</p>
     </div>
     <div class="flow">
       <div class="step">
@@ -317,7 +361,7 @@ footer a{color:var(--ink);font-weight:500}
       <div class="step">
         <div class="k">Stage 2 · Grasp-Time</div>
         <h3>Local Affordance Safety</h3>
-        <p>Grasp handles instead of sharp edges.</p>
+        <p>Grasp safe handles instead of sharp edges.</p>
       </div>
       <div class="step focus">
         <div class="k">Stage 3 · Moving-Time (Ours)</div>
@@ -328,37 +372,13 @@ footer a{color:var(--ink);font-weight:500}
   </div>
 </section>
 
-<!-- ===== 3. 4 DYNAMIC HRI MODES ===== -->
-<section id="modes">
+<!-- ===== 3. DUAL-MODEL RESULTS ===== -->
+<section id="results">
   <div class="wrap">
     <div class="head">
-      <h2>Four Dynamic Human-Hand Modes</h2>
-      <p>Unedited 0 s → end closed-loop π0.5 rollouts (10 cm/s · 0.000 mm safe passes).</p>
-    </div>
-    <div class="tabs-wrap">
-      <div class="tabs" id="modeTabs"></div>
-    </div>
-    <div class="frame">
-      <div class="mode-line">
-        <span id="mCap"></span>
-        <span class="mode-score" id="mScore"></span>
-      </div>
-      <img id="mImg" src="benchmark_figs/phase1_2/showcase_place_and_leave_3way.webp" alt="3-way rollout comparison">
-      <div class="cap-3">
-        <div class="cap-item bad"><strong><i class="dot"></i>VLA-only</strong><span class="subcap">Collides with hand / prop</span></div>
-        <div class="cap-item"><strong><i class="dot"></i>0 ms ISO Hold</strong><span class="subcap">Passive on-path braking</span></div>
-        <div class="cap-item good"><strong><i class="dot"></i>0 ms Dynamic CBF-QP</strong><span class="subcap">Active QP evasion (0.00 mm)</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 4. DUAL-MODEL RESULTS ===== -->
-<section id="results" class="alt">
-  <div class="wrap">
-    <div class="head">
+      <div class="sec-k">Quantitative Benchmark</div>
       <h2>Cross-Model Results: π0.5 &amp; FastWAM</h2>
-      <p>64 frozen scenarios evaluated on unmodified official π0.5 and Jetson Thor0 FastWAM.</p>
+      <p>Identical 64 frozen scenarios evaluated on unmodified official π0.5 and Jetson Thor0 FastWAM.</p>
     </div>
     <div class="fig-stack">
       <div class="fig-box">
@@ -418,12 +438,13 @@ footer a{color:var(--ink);font-weight:500}
   </div>
 </section>
 
-<!-- ===== 5. LATENCY SENSITIVITY ===== -->
-<section id="latency">
+<!-- ===== 4. LATENCY SENSITIVITY ===== -->
+<section id="latency" class="alt">
   <div class="wrap">
     <div class="head">
+      <div class="sec-k">Real-Time Requirement</div>
       <h2>Latency Breaks Both Passive &amp; Active Safety</h2>
-      <p>Strictly causal 0 / 100 / 250 ms end-to-end delay (10 cm/s primary + 20 cm/s control).</p>
+      <p>Strictly causal 0 / 100 / 250 ms end-to-end control delay (10 cm/s primary + 20 cm/s control).</p>
     </div>
     <div class="fig-box">
       <img src="benchmark_figs/phase1_2/fig3_latency_spotcheck.png" alt="Latency degradation curves">
@@ -431,8 +452,8 @@ footer a{color:var(--ink);font-weight:500}
   </div>
 </section>
 
-<!-- ===== 6. COLLAPSIBLE BENCHMARK AUDIT & BIBTEX ===== -->
-<section id="details" class="alt">
+<!-- ===== 5. COLLAPSIBLE BENCHMARK AUDIT & BIBTEX ===== -->
+<section id="details">
   <div class="wrap">
     <div class="head">
       <h2>Benchmark Audit &amp; Citation</h2>
@@ -474,8 +495,10 @@ const MODES = [
   {
     "key": "place_and_leave",
     "title": "Place & Leave",
-    "caption": "Human leaves a tumbler in the arm's path \u2014 passive braking stalls, active CBF-QP arcs around it.",
-    "img": "benchmark_figs/phase1_2/showcase_place_and_leave_3way.webp",
+    "task": "Pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "caption": "Human places a tumbler directly in the arm's path and leaves \u2014 passive braking stalls, active CBF-QP arcs smoothly around it.",
+    "video": "benchmark_figs/phase1_2/showcase_place_and_leave_hd.mp4",
+    "poster": "benchmark_figs/phase1_2/showcase_place_and_leave_hd_poster.jpg",
     "pi_cbf": 68.8,
     "pi_hold": 12.5,
     "fw_cbf": 37.5
@@ -483,8 +506,10 @@ const MODES = [
   {
     "key": "place_and_retreat",
     "title": "Place & Retreat",
-    "caption": "Human reaches near the gripper with a mug, pauses briefly, then withdraws off-table.",
-    "img": "benchmark_figs/phase1_2/showcase_place_and_retreat_3way.webp",
+    "task": "Put the bowl on the stove",
+    "caption": "Human reaches near the gripper with a mug, pauses briefly, then withdraws off the workspace.",
+    "video": "benchmark_figs/phase1_2/showcase_place_and_retreat_hd.mp4",
+    "poster": "benchmark_figs/phase1_2/showcase_place_and_retreat_hd_poster.jpg",
     "pi_cbf": 50.0,
     "pi_hold": 25.0,
     "fw_cbf": 37.5
@@ -492,8 +517,10 @@ const MODES = [
   {
     "key": "cross_and_clear",
     "title": "Cross & Clear",
-    "caption": "Human sweeps a bottle across the manipulation corridor and clears the workspace.",
-    "img": "benchmark_figs/phase1_2/showcase_cross_and_clear_3way.webp",
+    "task": "Put the bowl on the stove",
+    "caption": "Human sweeps a water bottle straight across the manipulation corridor and exits the table.",
+    "video": "benchmark_figs/phase1_2/showcase_cross_and_clear_hd.mp4",
+    "poster": "benchmark_figs/phase1_2/showcase_cross_and_clear_hd_poster.jpg",
     "pi_cbf": 62.5,
     "pi_hold": 6.2,
     "fw_cbf": 75.0
@@ -501,24 +528,32 @@ const MODES = [
   {
     "key": "proximity_cut_in",
     "title": "Proximity Cut-in",
-    "caption": "Spatially triggered as the gripper nears \u2014 an oblique-tilted hand cuts in suddenly and retracts.",
-    "img": "benchmark_figs/phase1_2/showcase_proximity_cut_in_3way.webp",
+    "task": "Pick up the alphabet soup and place it in the basket",
+    "caption": "Spatially triggered as the gripper approaches \u2014 an oblique-tilted hand cuts in suddenly and retracts.",
+    "video": "benchmark_figs/phase1_2/showcase_proximity_cut_in_hd.mp4",
+    "poster": "benchmark_figs/phase1_2/showcase_proximity_cut_in_hd_poster.jpg",
     "pi_cbf": 37.5,
     "pi_hold": 68.8,
     "fw_cbf": 50.0
   }
 ];
 const tabsEl = document.getElementById("modeTabs");
+const mTask = document.getElementById("mTask");
 const mCap = document.getElementById("mCap");
 const mScore = document.getElementById("mScore");
-const mImg = document.getElementById("mImg");
+const mVid = document.getElementById("mVid");
+const mSrc = document.getElementById("mSrc");
 
 function selectMode(idx) {
   const m = MODES[idx];
   Array.from(tabsEl.children).forEach((b, i) => b.classList.toggle("active", i === idx));
+  mTask.innerHTML = `Task: &ldquo;${m.task}&rdquo;`;
   mCap.textContent = m.caption;
   mScore.textContent = `π0.5 CBF ${m.pi_cbf.toFixed(0)}% vs Hold ${m.pi_hold.toFixed(0)}% · FastWAM ${m.fw_cbf.toFixed(0)}%`;
-  mImg.src = m.img;
+  mVid.poster = m.poster;
+  mSrc.src = m.video;
+  mVid.load();
+  mVid.play().catch(() => {});
 }
 MODES.forEach((m, idx) => {
   const btn = document.createElement("button");
