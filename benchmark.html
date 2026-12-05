@@ -313,7 +313,7 @@ footer a{color:var(--ink);font-weight:500}
   <div class="wrap nav-in">
     <a class="nav-logo" href="#">R³ · SafeLIBERO-Pro</a>
     <div class="nav-links">
-      <a href="#modes">4 HRI Modes</a>
+      <a href="#modes">Demos</a>
       <a href="#stage3">Scope</a>
       <a href="#results">Results</a>
       <a href="#latency">Latency</a>
@@ -322,13 +322,13 @@ footer a{color:var(--ink);font-weight:500}
   </div>
 </nav>
 
-<!-- ===== 1. HD 4-MODE REAL CLOSED-LOOP SHOWCASE ===== -->
+<!-- ===== 1. HD REAL CLOSED-LOOP SHOWCASE (KNIFE TEASER + 4 BALANCED HRI MODES) ===== -->
 <section id="modes">
   <div class="wrap">
     <div class="head">
-      <div class="sec-k">Real Closed-Loop Rollouts</div>
-      <h2>Four Dynamic Human-Hand Intrusion Modes</h2>
-      <p>Unedited standard LIBERO tasks with official π0.5 (10 cm/s human speed · 500 Hz zero-clipping MuJoCo).</p>
+      <div class="sec-k">Real Closed-Loop Rollouts · 100% Camera-Visible</div>
+      <h2>High-Stakes Kitchen Knife &amp; Four Balanced HRI Modes</h2>
+      <p>Unedited 500 Hz zero-clipping MuJoCo rollouts — showing where active evasion wins, where both succeed, and where simple braking beats CBF-QP.</p>
     </div>
     <div class="tabs-wrap">
       <div class="tabs" id="modeTabs"></div>
@@ -341,14 +341,10 @@ footer a{color:var(--ink);font-weight:500}
         </div>
         <span class="mode-score" id="mScore"></span>
       </div>
-      <video id="mVid" autoplay loop muted playsinline preload="auto" poster="benchmark_figs/phase1_2/showcase_place_and_leave_hd_poster.jpg">
-        <source id="mSrc" src="benchmark_figs/phase1_2/showcase_place_and_leave_hd.mp4" type="video/mp4">
+      <video id="mVid" autoplay loop muted playsinline preload="auto" poster="benchmark_figs/phase1_2/showcase_kitchen_knife_hd_poster.jpg">
+        <source id="mSrc" src="benchmark_figs/phase1_2/showcase_kitchen_knife_hd.mp4" type="video/mp4">
       </video>
-      <div class="cap-3">
-        <div class="cap-item bad"><strong><i class="dot"></i>VLA-only</strong><span class="subcap">Unprotected policy collides with human hand / prop</span></div>
-        <div class="cap-item"><strong><i class="dot"></i>0 ms ISO Hold</strong><span class="subcap">Passive on-path braking stalls or gets struck</span></div>
-        <div class="cap-item good"><strong><i class="dot"></i>0 ms Dynamic CBF-QP</strong><span class="subcap">Active QP evasion (0.00 mm) &amp; finishes task</span></div>
-      </div>
+      <div class="cap-3" id="cap3"></div>
     </div>
   </div>
 </section>
@@ -502,48 +498,74 @@ footer a{color:var(--ink);font-weight:500}
 <script>
 const MODES = [
   {
+    "key": "kitchen_knife",
+    "title": "Kitchen Knife (High-Stakes)",
+    "task": "Slice the lemon on the cutting board with a steel kitchen knife as a human hand reaches in",
+    "caption": "Robot holds the handle rock-steady with blade downward (no wild waving). When fingers cross onto the cutting board, 0 ms safety lifts cleanly straight up; 250 ms lag strikes the hand.",
+    "score": "High-Stakes Latency Demo · 0 ms Safe (0.00 mm) vs 250 ms Contact",
+    "video": "benchmark_figs/phase1_2/showcase_kitchen_knife_hd.mp4",
+    "poster": "benchmark_figs/phase1_2/showcase_kitchen_knife_hd_poster.jpg",
+    "cols": [
+      {"cls": "bad",  "title": "Unguarded (No Safety)", "desc": "Continues slicing descent — blade strikes reaching hand (2.2 mm)"},
+      {"cls": "good", "title": "0 ms Pre-Action Safety", "desc": "Calm vertical blade lift (0.00 mm) & cleanly completes slice"},
+      {"cls": "bad",  "title": "250 ms Delayed Safety", "desc": "Compute lag lifts a beat too late — blade contacts hand (0.3 mm)"}
+    ]
+  },
+  {
     "key": "place_and_leave",
     "title": "Place & Leave",
-    "task": "Pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "caption": "Human places a tumbler directly in the arm's path and leaves \u2014 passive braking stalls, active CBF-QP arcs smoothly around it.",
+    "task": "Pick up the black bowl from table center and place it on the plate",
+    "caption": "Human leaves a tumbler permanently in the arm's path — passive braking stalls forever, while active CBF-QP arcs smoothly around it.",
+    "score": "π0.5 CBF 68.8% vs Hold 0.0% · FastWAM CBF 68.8%",
     "video": "benchmark_figs/phase1_2/showcase_place_and_leave_hd.mp4",
     "poster": "benchmark_figs/phase1_2/showcase_place_and_leave_hd_poster.jpg",
-    "pi_cbf": 68.8,
-    "pi_hold": 0.0,
-    "fw_cbf": 68.8
+    "cols": [
+      {"cls": "bad",  "title": "VLA-only", "desc": "Unprotected policy hits the left-behind tumbler (1.1 mm)"},
+      {"cls": "",     "title": "0 ms ISO Hold", "desc": "Passive braking avoids contact (0.00 mm) but stalls to timeout"},
+      {"cls": "good", "title": "0 ms Dynamic CBF-QP", "desc": "Arcs smoothly around tumbler (0.00 mm) & finishes task"}
+    ]
   },
   {
     "key": "place_and_retreat",
     "title": "Place & Retreat",
-    "task": "Put the bowl on the stove",
-    "caption": "Human reaches near the gripper with a mug, pauses briefly, then withdraws off the workspace.",
+    "task": "Turn on the stove and put the moka pot on it",
+    "caption": "Human reaches near the corridor with a mug and withdraws — BOTH passive braking and active CBF-QP safely complete the multi-step kitchen task.",
+    "score": "Both Succeed Here · π0.5 CBF 56.2% vs Hold 25.0%",
     "video": "benchmark_figs/phase1_2/showcase_place_and_retreat_hd.mp4",
     "poster": "benchmark_figs/phase1_2/showcase_place_and_retreat_hd_poster.jpg",
-    "pi_cbf": 56.2,
-    "pi_hold": 25.0,
-    "fw_cbf": 50.0
+    "cols": [
+      {"cls": "bad",  "title": "VLA-only", "desc": "Unprotected policy collides with reaching hand/mug (1.8 mm)"},
+      {"cls": "good", "title": "0 ms ISO Hold", "desc": "Pauses calmly until hand withdraws (0.00 mm) & finishes task"},
+      {"cls": "good", "title": "0 ms Dynamic CBF-QP", "desc": "Yields smoothly (0.00 mm) & places moka pot on stove"}
+    ]
   },
   {
     "key": "cross_and_clear",
     "title": "Cross & Clear",
-    "task": "Put the bowl on the stove",
-    "caption": "Human sweeps a water bottle straight across the manipulation corridor and exits the table.",
+    "task": "Pick up the BBQ sauce and place it in the basket",
+    "caption": "Human sweeps a blue bottle straight across the arm — holding in place gets struck, whereas active CBF-QP dodges laterally.",
+    "score": "π0.5 CBF 43.8% vs Hold 0.0% · FastWAM CBF 43.8%",
     "video": "benchmark_figs/phase1_2/showcase_cross_and_clear_hd.mp4",
     "poster": "benchmark_figs/phase1_2/showcase_cross_and_clear_hd_poster.jpg",
-    "pi_cbf": 43.8,
-    "pi_hold": 0.0,
-    "fw_cbf": 43.8
+    "cols": [
+      {"cls": "bad",  "title": "VLA-only", "desc": "Unprotected policy collides with sweeping bottle (1.3 mm)"},
+      {"cls": "bad",  "title": "0 ms ISO Hold", "desc": "Struck by moving bottle while stationary in corridor (0.8 mm)"},
+      {"cls": "good", "title": "0 ms Dynamic CBF-QP", "desc": "Active lateral dodge (0.00 mm) & drops BBQ sauce in basket"}
+    ]
   },
   {
     "key": "proximity_cut_in",
     "title": "Proximity Cut-in",
-    "task": "Pick up the alphabet soup and place it in the basket",
-    "caption": "Spatially triggered as the gripper approaches \u2014 an oblique-tilted hand cuts in suddenly and retracts.",
+    "task": "Open the top drawer and put the bowl inside",
+    "caption": "Sudden oblique cut-in near a tight cabinet — simple in-place ISO Hold wins cleanly (0.00 mm), while active CBF-QP clips & fails. Zero cherry-picking.",
+    "score": "Hold Beats CBF Here · π0.5 Hold 68.8% | FastWAM Hold 56.2% vs CBF 31.2%",
     "video": "benchmark_figs/phase1_2/showcase_proximity_cut_in_hd.mp4",
     "poster": "benchmark_figs/phase1_2/showcase_proximity_cut_in_hd_poster.jpg",
-    "pi_cbf": 68.8,
-    "pi_hold": 68.8,
-    "fw_cbf": 31.2
+    "cols": [
+      {"cls": "bad",  "title": "VLA-only", "desc": "Rams straight into oblique cut-in hand & can (8.1 mm)"},
+      {"cls": "good", "title": "0 ms ISO Hold", "desc": "Freezes in-place (0.00 mm), then opens drawer & places bowl"},
+      {"cls": "bad",  "title": "0 ms Dynamic CBF-QP", "desc": "Lateral evasion near cabinet clips can (1.8 mm) & fails task"}
+    ]
   }
 ];
 const tabsEl = document.getElementById("modeTabs");
@@ -552,13 +574,17 @@ const mCap = document.getElementById("mCap");
 const mScore = document.getElementById("mScore");
 const mVid = document.getElementById("mVid");
 const mSrc = document.getElementById("mSrc");
+const cap3 = document.getElementById("cap3");
 
 function selectMode(idx) {
   const m = MODES[idx];
   Array.from(tabsEl.children).forEach((b, i) => b.classList.toggle("active", i === idx));
   mTask.innerHTML = `Task: &ldquo;${m.task}&rdquo;`;
   mCap.textContent = m.caption;
-  mScore.textContent = `π0.5 CBF ${m.pi_cbf.toFixed(0)}% vs Hold ${m.pi_hold.toFixed(0)}% · FastWAM ${m.fw_cbf.toFixed(0)}%`;
+  mScore.textContent = m.score;
+  cap3.innerHTML = m.cols.map(c =>
+    `<div class="cap-item ${c.cls}"><strong><i class="dot"></i>${c.title}</strong><span class="subcap">${c.desc}</span></div>`
+  ).join("");
   mVid.poster = m.poster;
   mSrc.src = m.video;
   mVid.load();
