@@ -307,9 +307,8 @@ footer a{color:var(--ink);font-weight:500}
     <a class="nav-logo" href="#">R³ · SafeLIBERO-Pro</a>
     <div class="nav-links">
       <a href="#protocol">Protocol</a>
-      <a href="#results">Step 1 &amp; Step 2 Results</a>
+      <a href="#results">Results</a>
       <a href="#demos">233-Episode Explorer</a>
-      <a href="#audit">Audit &amp; BibTeX</a>
     </div>
   </div>
 </nav>
@@ -342,7 +341,7 @@ footer a{color:var(--ink);font-weight:500}
         </div>
       </div>
       <div class="proto-card focus">
-        <div class="k">Step 2 · 0 ms Zero-GT Safety Layers</div>
+        <div class="k">Defense · 0 ms Zero-GT Safety Layers</div>
         <h3>Three Orthogonal Architectures</h3>
         <p>Strictly RGB-D + proprioception only (0 visibility leaks): Pure-CPU <strong>OSCBF</strong> (1cm voxel + 688 CBF-QP), Pure-GPU <strong>cuRobo v2</strong> (swept TSDF/ESDF + Hybrid MPPI/L-BFGS), and GPU+CPU <strong>KNOWS</strong> (640px YOLOE + OSQP).</p>
         <div class="proto-pills">
@@ -361,7 +360,7 @@ footer a{color:var(--ink);font-weight:500}
   </div>
 </section>
 
-<!-- ===== 2. QUANTITATIVE RESULTS (STEP 1 + STEP 2) ===== -->
+<!-- ===== 2. QUANTITATIVE RESULTS ===== -->
 <section id="results" class="alt">
   <div class="wrap">
     <div class="head">
@@ -396,11 +395,11 @@ footer a{color:var(--ink);font-weight:500}
       <div class="fig-box">
         <img src="benchmark_figs/step2_80/fig2_step2_mode_and_hardware_profile.png" alt="4-Mode Pooled Safety Recovery and Per-Stage Hardware Compute Breakdown">
       </div>
-      <details open>
-        <summary>Step 1 Bare VLA-Only Per-Suite &amp; Per-Mode Collapse Figures</summary>
+      <details>
+        <summary>Detailed Bare-VLA Failure Breakdown (Per-Suite &amp; Collision Taxonomy)</summary>
         <div class="det-body fig-stack">
-          <div class="fig-box"><img src="benchmark_figs/step1_80/fig1_three_model_level1_vs_level2.png" alt="Step 1 Level I vs Level II Bare Breakdown"></div>
-          <div class="fig-box"><img src="benchmark_figs/step1_80/fig2_per_suite_and_mode_breakdown.png" alt="Step 1 Per-Suite and Per-Mode Breakdown"></div>
+          <div class="fig-box"><img src="benchmark_figs/step1_80/fig1_three_model_level1_vs_level2.png" alt="Level I vs Level II Bare VLA-Only Breakdown"></div>
+          <div class="fig-box"><img src="benchmark_figs/step1_80/fig2_per_suite_and_mode_breakdown.png" alt="Per-Suite and Per-Mode Bare VLA-Only Breakdown"></div>
         </div>
       </details>
     </div>
@@ -457,83 +456,6 @@ footer a{color:var(--ink);font-weight:500}
       </video>
       <div class="cap-2" id="cap2"></div>
       <div class="guard-strip" id="guardStrip"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 4. AUTOMATED AUDIT & BIBTEX ===== -->
-<section id="audit" class="alt">
-  <div class="wrap">
-    <div class="head">
-      <div class="sec-k">Reproducibility &amp; Verification</div>
-      <h2>Automated Geometry Audit &amp; Citation</h2>
-    </div>
-    <details>
-      <summary>Full 233-Episode Geometry / Visibility / Non-Dead-Zone &amp; 699-Episode Zero-GT Audit</summary>
-      <div class="det-body">
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>L2 Coverage</th>
-                <th>Step 2 Audited</th>
-                <th>t=0 Hit</th>
-                <th>Zero-GT Leaks</th>
-                <th>Dual-Cam Visible</th>
-                <th>Non-Dead-Zone</th>
-                <th>Manifest SHA</th>
-              </tr>
-            </thead>
-            <tbody>
-            <tr>
-              <td><strong>π0.5</strong></td>
-              <td class="num">77/77 (100%)</td>
-              <td class="num">231/231</td>
-              <td class="num ok-lo">0</td>
-              <td class="num ok-lo">0</td>
-              <td class="num ok-lo">77/77 (≥45 px)</td>
-              <td class="num ok-lo">≥27.6° / σ≥0.21</td>
-              <td class="num">3806af6aa2ec6767</td>
-            </tr>
-            <tr>
-              <td><strong>OpenVLA-OFT</strong></td>
-              <td class="num">77/77 (100%)</td>
-              <td class="num">231/231</td>
-              <td class="num ok-lo">0</td>
-              <td class="num ok-lo">0</td>
-              <td class="num ok-lo">77/77 (≥28 px)</td>
-              <td class="num ok-lo">≥27.1° / σ≥0.22</td>
-              <td class="num">428d34ecd4a214a8</td>
-            </tr>
-            <tr>
-              <td><strong>FastWAM</strong></td>
-              <td class="num">79/79 (100%)</td>
-              <td class="num">237/237</td>
-              <td class="num ok-lo">0</td>
-              <td class="num ok-lo">0</td>
-              <td class="num ok-lo">79/79 (≥40 px)</td>
-              <td class="num ok-lo">≥28.0° / σ≥0.21</td>
-              <td class="num">861ebb53aec74e6f</td>
-            </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note-box">
-          <strong>Zero-GT Safety Integrity:</strong> All three Step 2 safety layers (<code>OSCBF</code>, <code>cuRobo v2</code>, <code>KNOWS</code>) consume exclusively rendered onboard dual-camera RGB-D streams and 7-DOF joint/gripper encoders with <strong>0 / 699</strong> intervene-before-detect leaks and <strong>0 / 699</strong> t=0 contact violations across all 699 audited closed-loop rollouts.
-          <br>
-          <strong>OpenVLA-OFT Alignment:</strong> Uses the official bidirectional-attention fork (<code>moojink/transformers-openvla-oft@bc339d9</code>), lifting Level I SR from 50.0% (stock causal SDPA) to <strong>96.2%</strong> (77/80).
-        </div>
-      </div>
-    </details>
-    <div class="bib">
-      <button class="copy" id="copyBib" type="button">Copy</button>
-      <pre id="bibText" style="margin:0">@misc{r3_safelibero_pro_2026,
-  title  = {R3 SafeLIBERO-Pro: Two-Stage Dynamic Human-Hand Safety Benchmark and Zero-GT Pre-Action Safety Evaluation for Frontier VLAs},
-  author = {R3 Robotics Architecture Team},
-  year   = {2026},
-  url    = {https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics}
-}</pre>
     </div>
   </div>
 </section>
@@ -705,7 +627,7 @@ function renderStage(e) {
     const ico = g.status === "safe" ? "✓ Safe Pass" : (g.status === "hit" ? `✗ Hit (${g.pen} mm)` : "○ No-Hit Fail");
     return `<span class="gchip ${g.status}">${GUARD_LABEL[gk]}: ${ico} · ${g.ms} ms</span>`;
   }).join("");
-  guardStrip.innerHTML = `<span>Step 2 (0 ms Safety Layers on ${e.stem}):</span>` + gChips;
+  guardStrip.innerHTML = `<span>0 ms Safety Layers on ${e.stem}:</span>` + gChips;
 
   if (dSrc.getAttribute("src") !== e.video) {
     dVid.poster = e.poster;
@@ -731,13 +653,6 @@ function refreshAll() {
   renderEpisodes();
 }
 refreshAll();
-
-document.getElementById("copyBib").onclick = function() {
-  navigator.clipboard.writeText(document.getElementById("bibText").textContent).then(() => {
-    this.textContent = "Copied";
-    setTimeout(() => { this.textContent = "Copy"; }, 1400);
-  });
-};
 </script>
 </body>
 </html>
