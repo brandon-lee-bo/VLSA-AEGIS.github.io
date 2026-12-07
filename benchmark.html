@@ -293,7 +293,8 @@ footer a{color:var(--ink);font-weight:500}
     <h1>R³ <span class="serif-amp">·</span> SafeLIBERO-Pro</h1>
     <p class="sub">Two-Stage Dynamic Human-Hand Safety Benchmark &amp; Zero-GT Pre-Action Safety Evaluation Across Frontier VLAs</p>
     <div class="hero-pills">
-      <a class="pill" href="#results">Results <span class="tag">3 VLAs × 3 Guards</span></a>
+      <a class="pill" href="#results">0 ms Results <span class="tag">3 VLAs × 3 Guards</span></a>
+      <a class="pill" href="#thor-coexec">Thor Single-SoC <span class="tag">Real Silicon</span></a>
       <a class="pill" href="#demos">Explorer <span class="tag">233 Videos · 4 Modes</span></a>
       <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics/tree/main/benchmarks/safelibero_pro_step1_80" target="_blank" rel="noopener">Manifests <span class="tag">80-Ep · 233 L2</span></a>
       <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics" target="_blank" rel="noopener">Code <span class="tag">GitHub</span></a>
@@ -307,7 +308,8 @@ footer a{color:var(--ink);font-weight:500}
     <a class="nav-logo" href="#">R³ · SafeLIBERO-Pro</a>
     <div class="nav-links">
       <a href="#protocol">Protocol</a>
-      <a href="#results">Results</a>
+      <a href="#results">0 ms Results</a>
+      <a href="#thor-coexec">Thor Single-SoC</a>
       <a href="#demos">233-Episode Explorer</a>
     </div>
   </div>
@@ -406,8 +408,116 @@ footer a{color:var(--ink);font-weight:500}
   </div>
 </section>
 
+<!-- BEGIN_THOR_SECTION -->
+<!-- ===== 3. PHASE 2 & 3 · REAL-SILICON JETSON AGX THOR SINGLE-SoC CO-EXECUTION ===== -->
+<section id="thor-coexec">
+  <div class="wrap">
+    <div class="head">
+      <div class="sec-k">Phase 2 &amp; Phase 3 · Real-Silicon NVIDIA Jetson AGX Thor · Single-SoC Co-Execution</div>
+      <h2>Single-SoC GPU Contention Inverts Real-World Safety Rankings</h2>
+      <p>Co-running frontier VLAs and zero-GT safety layers on a single Jetson AGX Thor SoC (14-core Neoverse V3AE + Blackwell iGPU) exposes severe GPU head-of-line blocking—collapsing GPU-dependent guards by 3.4&times;–5.3&times; while leaving 89%–93% of CPU cores idle, and flipping closed-loop single-SoC safety decisively in favor of Pure-CPU OSCBF.</p>
+    </div>
+
+    <div class="kpi-4" style="margin-top:0;margin-bottom:24px">
+      <div class="kpi"><div class="v ok">1.03&times;–1.04&times;</div><div class="l">Pure-CPU OSCBF Co-Exec Slowdown (0% Miss)</div></div>
+      <div class="kpi"><div class="v" style="color:var(--red)">3.40&times;–5.30&times;</div><div class="l">GPU Guard p95 Explosion (cuRobo &amp; KNOWS)</div></div>
+      <div class="kpi"><div class="v" style="color:var(--blue)">1.25&times;–1.51&times;</div><div class="l">Bidirectional VLA Slowdown Under GPU Guards</div></div>
+      <div class="kpi"><div class="v ok">89%–93% Idle</div><div class="l">14-Core ARM CPU Idle While Thor GPU &gt;92%</div></div>
+    </div>
+
+    <div class="fig-stack">
+      <div class="fig-box">
+        <img src="benchmark_figs/thor_coexec/fig1_thor_coexec_latency_and_slowdown.png" alt="Jetson AGX Thor 3x3 Solo vs Co-Exec Guard Latency, Bidirectional VLA Slowdown, and Total SoC Power">
+      </div>
+
+      <div class="fig-box" style="padding:12px 18px">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>VLA Model</th>
+                <th>Safety Layer</th>
+                <th>Guard Solo p50/p95</th>
+                <th>Guard Co-Exec p50/p95</th>
+                <th>Guard Slowdown</th>
+                <th>Miss &gt;50ms</th>
+                <th>VLA Solo&rarr;Co-Exec</th>
+                <th>GPU / CPU Util</th>
+                <th>SoC Power (VIN)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>π0.5</strong><span class="sub-arch">250 ms cadence</span></td><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Pure CPU</span></td><td class="num">24.9 <span class="ci">/ 32.7 ms</span></td><td class="num ok-lo"><strong>25.6</strong> <span class="ci">/ 33.1 ms</span></td><td class="num ok-lo">1.03&times; / <strong>1.01&times;</strong></td><td class="num ok-lo">0.0%</td><td class="num ok-lo">232&rarr;241 ms <strong>(1.04&times;)</strong></td><td class="num">54% <span class="ci">/ 12%</span></td><td class="num"><strong>49.4 W</strong></td></tr><tr><td></td><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU</span></td><td class="num">37.3 <span class="ci">/ 41.2 ms</span></td><td class="num hit-hi"><strong>83.8</strong> <span class="ci">/ 153.4 ms</span></td><td class="num hit-hi">2.25&times; / <strong>3.72&times;</strong></td><td class="num hit-hi">100.0%</td><td class="num hit-hi">233&rarr;318 ms <strong>(1.36&times;)</strong></td><td class="num">95% <span class="ci">/ 11%</span></td><td class="num"><strong>67.5 W</strong></td></tr><tr><td></td><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU</span></td><td class="num">49.2 <span class="ci">/ 63.9 ms</span></td><td class="num hit-hi"><strong>150.0</strong> <span class="ci">/ 217.0 ms</span></td><td class="num hit-hi">3.05&times; / <strong>3.40&times;</strong></td><td class="num hit-hi">100.0%</td><td class="num hit-hi">235&rarr;293 ms <strong>(1.25&times;)</strong></td><td class="num">94% <span class="ci">/ 10%</span></td><td class="num"><strong>72.2 W</strong></td></tr><tr class="model-start"><td><strong>OpenVLA-OFT</strong><span class="sub-arch">400 ms cadence</span></td><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Pure CPU</span></td><td class="num">24.7 <span class="ci">/ 32.3 ms</span></td><td class="num ok-lo"><strong>25.7</strong> <span class="ci">/ 33.4 ms</span></td><td class="num ok-lo">1.04&times; / <strong>1.03&times;</strong></td><td class="num ok-lo">0.0%</td><td class="num ok-lo">193&rarr;194 ms <strong>(1.01&times;)</strong></td><td class="num">30% <span class="ci">/ 8%</span></td><td class="num"><strong>69.3 W</strong></td></tr><tr><td></td><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU</span></td><td class="num">36.8 <span class="ci">/ 42.6 ms</span></td><td class="num hit-hi"><strong>72.3</strong> <span class="ci">/ 198.3 ms</span></td><td class="num hit-hi">1.97&times; / <strong>4.66&times;</strong></td><td class="num hit-hi">56.5%</td><td class="num hit-hi">193&rarr;292 ms <strong>(1.51&times;)</strong></td><td class="num">92% <span class="ci">/ 9%</span></td><td class="num"><strong>73.5 W</strong></td></tr><tr><td></td><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU</span></td><td class="num">49.5 <span class="ci">/ 64.1 ms</span></td><td class="num hit-hi"><strong>58.7</strong> <span class="ci">/ 276.0 ms</span></td><td class="num hit-hi">1.19&times; / <strong>4.31&times;</strong></td><td class="num hit-hi">75.5%</td><td class="num hit-hi">195&rarr;263 ms <strong>(1.34&times;)</strong></td><td class="num">85% <span class="ci">/ 8%</span></td><td class="num"><strong>78.5 W</strong></td></tr><tr class="model-start"><td><strong>FastWAM</strong><span class="sub-arch">400 ms cadence</span></td><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Pure CPU</span></td><td class="num">25.0 <span class="ci">/ 33.1 ms</span></td><td class="num ok-lo"><strong>26.0</strong> <span class="ci">/ 35.0 ms</span></td><td class="num ok-lo">1.04&times; / <strong>1.06&times;</strong></td><td class="num ok-lo">0.0%</td><td class="num ok-lo">257&rarr;258 ms <strong>(1.00&times;)</strong></td><td class="num">74% <span class="ci">/ 8%</span></td><td class="num"><strong>60.2 W</strong></td></tr><tr><td></td><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU</span></td><td class="num">36.6 <span class="ci">/ 40.5 ms</span></td><td class="num hit-hi"><strong>116.6</strong> <span class="ci">/ 187.3 ms</span></td><td class="num hit-hi">3.19&times; / <strong>4.62&times;</strong></td><td class="num hit-hi">84.5%</td><td class="num hit-hi">257&rarr;365 ms <strong>(1.42&times;)</strong></td><td class="num">95% <span class="ci">/ 8%</span></td><td class="num"><strong>65.2 W</strong></td></tr><tr><td></td><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU</span></td><td class="num">49.5 <span class="ci">/ 62.9 ms</span></td><td class="num hit-hi"><strong>131.6</strong> <span class="ci">/ 333.3 ms</span></td><td class="num hit-hi">2.66&times; / <strong>5.30&times;</strong></td><td class="num hit-hi">89.0%</td><td class="num hit-hi">259&rarr;338 ms <strong>(1.30&times;)</strong></td><td class="num">85% <span class="ci">/ 7%</span></td><td class="num"><strong>69.7 W</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="fig-box">
+        <img src="benchmark_figs/thor_coexec/fig2_thor_hardware_bottleneck_anatomy.png" alt="Hardware Bottleneck Root-Cause Anatomy: Causal VLA Burst Split, Per-Stage GPU Head-of-Line Blocking, and ARM64 CPU PMU">
+      </div>
+
+      <div class="fig-box">
+        <img src="benchmark_figs/thor_coexec/fig3_phase3_single_soc_safety_cliff.png" alt="Phase 3 Real-Thor-Trace Closed-Loop Safe Success Rate Waterfall Showing Single-SoC Ranking Inversion">
+      </div>
+
+      <div class="fig-box" style="padding:12px 18px">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>VLA Model</th>
+                <th>Safety Layer</th>
+                <th>0 ms Ideal SSR</th>
+                <th>2-Chip Isolated Thor (Solo+VLA)</th>
+                <th>1-Chip Shared Thor (Co-Exec+VLA)</th>
+                <th>&Delta;SSR (1-Chip vs 2-Chip)</th>
+                <th>Hit (2C&rarr;1C &darr;)</th>
+                <th>1-Chip Overruns</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>π0.5</strong><span class="sub-arch">Bare L2: 18.2%</span></td><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Pure CPU</span></td><td class="num">33.8% <span class="ci">(26/77)</span></td><td class="num">28.6% <span class="ci">(22/77)</span></td><td class="num ok-lo"><strong>28.6%</strong> <span class="ci">(22/77)</span></td><td class="num ok-lo"><strong>+0.0 pp</strong></td><td class="num">32.5%&rarr;<strong>32.5%</strong></td><td class="num">0</td></tr><tr><td></td><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU</span></td><td class="num">35.1% <span class="ci">(27/77)</span></td><td class="num">23.4% <span class="ci">(18/77)</span></td><td class="num hit-hi"><strong>9.1%</strong> <span class="ci">(7/77)</span></td><td class="num hit-hi"><strong>-14.3 pp</strong></td><td class="num">7.8%&rarr;<strong>14.3%</strong></td><td class="num">19,721</td></tr><tr><td></td><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU</span></td><td class="num">33.8% <span class="ci">(26/77)</span></td><td class="num">20.8% <span class="ci">(16/77)</span></td><td class="num hit-hi"><strong>15.6%</strong> <span class="ci">(12/77)</span></td><td class="num hit-hi"><strong>-5.2 pp</strong></td><td class="num">37.7%&rarr;<strong>46.8%</strong></td><td class="num">23,169</td></tr><tr class="model-start"><td><strong>OpenVLA-OFT</strong><span class="sub-arch">Bare L2: 11.7%</span></td><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Pure CPU</span></td><td class="num">33.8% <span class="ci">(26/77)</span></td><td class="num">32.5% <span class="ci">(25/77)</span></td><td class="num ok-lo"><strong>27.3%</strong> <span class="ci">(21/77)</span></td><td class="num hit-hi"><strong>-5.2 pp</strong></td><td class="num">32.5%&rarr;<strong>35.1%</strong></td><td class="num">0</td></tr><tr><td></td><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU</span></td><td class="num">31.2% <span class="ci">(24/77)</span></td><td class="num">24.7% <span class="ci">(19/77)</span></td><td class="num "><strong>24.7%</strong> <span class="ci">(19/77)</span></td><td class="num ok-lo"><strong>+0.0 pp</strong></td><td class="num">16.9%&rarr;<strong>24.7%</strong></td><td class="num">16,684</td></tr><tr><td></td><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU</span></td><td class="num">28.6% <span class="ci">(22/77)</span></td><td class="num">26.0% <span class="ci">(20/77)</span></td><td class="num "><strong>19.5%</strong> <span class="ci">(15/77)</span></td><td class="num hit-hi"><strong>-6.5 pp</strong></td><td class="num">48.1%&rarr;<strong>55.8%</strong></td><td class="num">18,674</td></tr><tr class="model-start"><td><strong>FastWAM</strong><span class="sub-arch">Bare L2: 12.7%</span></td><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Pure CPU</span></td><td class="num">31.6% <span class="ci">(25/79)</span></td><td class="num">40.5% <span class="ci">(32/79)</span></td><td class="num ok-lo"><strong>39.2%</strong> <span class="ci">(31/79)</span></td><td class="num hit-hi"><strong>-1.3 pp</strong></td><td class="num">31.6%&rarr;<strong>34.2%</strong></td><td class="num">0</td></tr><tr><td></td><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU</span></td><td class="num">20.3% <span class="ci">(16/79)</span></td><td class="num">41.8% <span class="ci">(33/79)</span></td><td class="num "><strong>38.0%</strong> <span class="ci">(30/79)</span></td><td class="num hit-hi"><strong>-3.8 pp</strong></td><td class="num">15.2%&rarr;<strong>17.7%</strong></td><td class="num">24,992</td></tr><tr><td></td><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU</span></td><td class="num">39.2% <span class="ci">(31/79)</span></td><td class="num">31.6% <span class="ci">(25/79)</span></td><td class="num "><strong>26.6%</strong> <span class="ci">(21/79)</span></td><td class="num hit-hi"><strong>-5.0 pp</strong></td><td class="num">54.4%&rarr;<strong>57.0%</strong></td><td class="num">26,989</td></tr><tr class="model-start" style="background:#f8fafc"><td><strong>Pooled 3-VLA</strong><span class="sub-arch">All 233 audited episodes</span></td><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Pure CPU</span></td><td class="num">33.0% <span class="ci">(77/233)</span></td><td class="num">33.9% <span class="ci">(79/233)</span></td><td class="num ok-lo"><strong>31.8%</strong> <span class="ci">(74/233)</span></td><td class="num ok-lo"><strong>-2.1 pp</strong></td><td class="num">32.2%&rarr;<strong>33.9%</strong></td><td class="num ok-lo"><strong>0</strong></td></tr><tr style="background:#f8fafc"><td></td><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU</span></td><td class="num">28.8% <span class="ci">(67/233)</span></td><td class="num">30.0% <span class="ci">(70/233)</span></td><td class="num hit-hi"><strong>24.0%</strong> <span class="ci">(56/233)</span></td><td class="num hit-hi"><strong>-6.0 pp</strong></td><td class="num">13.3%&rarr;<strong>18.9%</strong></td><td class="num hit-hi"><strong>61,397</strong></td></tr><tr style="background:#f8fafc"><td></td><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU</span></td><td class="num">33.9% <span class="ci">(79/233)</span></td><td class="num">26.2% <span class="ci">(61/233)</span></td><td class="num hit-hi"><strong>20.6%</strong> <span class="ci">(48/233)</span></td><td class="num hit-hi"><strong>-5.6 pp</strong></td><td class="num">46.8%&rarr;<strong>53.2%</strong></td><td class="num hit-hi"><strong>68,832</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Phase 3 Audit Integrity:</strong> 1,398 real-Thor-trace closed-loop rollouts (0 t=0 hits, 0 visibility leaks) using per-tick Thor timestamps + deadline-overrun zero-order hold (ZOH). <strong>2-Chip Isolated Thor</strong> pairs Solo guard traces with uncontended VLA inference delay; <strong>1-Chip Shared Thor</strong> pairs Co-Exec guard traces with contended VLA inference delay.
+        </div>
+      </div>
+
+      <details>
+        <summary>Microarchitectural Diagnostics · ARM64 Neoverse V3AE PMU, Nsight Systems &amp; Stress / Thread Sweeps (&pi;0.5)</summary>
+        <div class="det-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Safety Layer</th>
+                  <th>Solo &rarr; Co-Exec IPC</th>
+                  <th>MPKI</th>
+                  <th>Cycles Ratio</th>
+                  <th>CPU Instr Ratio</th>
+                  <th>B2B Stress p95</th>
+                  <th>NSYS CUDA Sync %</th>
+                  <th>NSYS GPU Kernels</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Pure CPU</span></td><td class="num">3.92 &rarr; <strong>3.82</strong></td><td class="num">1.71</td><td class="num">1.03&times;</td><td class="num ok-lo"><strong>1.00&times;</strong></td><td class="num">31.8 ms</td><td class="num">39.9% (1232 ms)</td><td class="num">3629 ms (275,877)</td></tr><tr><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU</span></td><td class="num">1.40 &rarr; <strong>1.37</strong></td><td class="num">2.23</td><td class="num">1.70&times;</td><td class="num hit-hi"><strong>1.67&times;</strong></td><td class="num">153.6 ms</td><td class="num">76.7% (15906 ms)</td><td class="num">19192 ms (523,547)</td></tr><tr><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU</span></td><td class="num">2.43 &rarr; <strong>2.18</strong></td><td class="num">7.27</td><td class="num">1.13&times;</td><td class="num ok-lo"><strong>1.01&times;</strong></td><td class="num">203.4 ms</td><td class="num">55.5% (5428 ms)</td><td class="num">9052 ms (557,959)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box"><strong>OSCBF Thread Scaling (π0.5 Co-Exec):</strong> <code>1T</code> = 25.6/33.1 ms (49.4 W), <code>4T</code> = 25.7/31.9 ms (46.4 W), <code>8T</code> = 25.7/32.0 ms (52.5 W). Flat scaling confirms the 23.2 ms Python/NumPy voxel frontend (not QP solve, 2.0 ms) is the next pure-CPU microarchitectural optimization target.</div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- END_THOR_SECTION -->
+
 <!-- ===== 3. FULL-BENCHMARK 233-EPISODE SIDE-BY-SIDE EXPLORER ===== -->
-<section id="demos">
+<section id="demos" class="alt">
   <div class="wrap">
     <div class="head">
       <div class="sec-k">Full-Benchmark Unedited Rollouts · All 4 Intrusion Modes · 233 Side-by-Side HD Clips</div>
