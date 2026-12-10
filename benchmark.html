@@ -311,6 +311,7 @@ footer a{color:var(--ink);font-weight:500}
     <div class="hero-pills">
       <a class="pill" href="#results">0 ms Results <span class="tag">3 VLAs × 3 Guards</span></a>
       <a class="pill" href="#thor-coexec">Thor Single-SoC <span class="tag">Real Silicon</span></a>
+      <a class="pill" href="#r3-minimal" style="border-color:rgba(13,148,136,0.45);background:rgba(240,253,250,0.92)">R&sup3;-Minimal <span class="tag" style="color:#0f766e">1 ms CPU &middot; ASPLOS</span></a>
       <a class="pill" href="#demos">Explorer <span class="tag">932 Videos · 4 Methods</span></a>
       <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics/tree/main/benchmarks/safelibero_pro_step1_80" target="_blank" rel="noopener">Manifests <span class="tag">80-Ep · 233 L2</span></a>
       <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics" target="_blank" rel="noopener">Code <span class="tag">GitHub</span></a>
@@ -326,6 +327,7 @@ footer a{color:var(--ink);font-weight:500}
       <a href="#protocol">Protocol</a>
       <a href="#results">0 ms Results</a>
       <a href="#thor-coexec">Thor Single-SoC</a>
+      <a href="#r3-minimal" style="color:var(--teal);font-weight:700">R&sup3;-Minimal (1 ms CPU)</a>
       <a href="#demos">233-Episode Explorer</a>
     </div>
   </div>
@@ -532,8 +534,145 @@ footer a{color:var(--ink);font-weight:500}
 </section>
 <!-- END_THOR_SECTION -->
 
+<!-- BEGIN_R3_MINIMAL_SECTION -->
+<!-- ===== 4. PHASE 5 & 6 · ASYMMETRIC HETEROGENEOUS DECOUPLING (R3-MINIMAL · 1 ms CPU REFLEX PLANE) ===== -->
+<section id="r3-minimal" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="sec-k">Core Architecture Thesis · 1,432-LOC Portable C++20/NEON · Orin ARMv8.2-A &amp; Thor ARMv9.2-A</div>
+      <h2>Asymmetric Heterogeneous Decoupling: A 1 ms Idle-ARM Reflex Plane Governing the Edge VLA Pipeline</h2>
+      <p>Rather than fighting shared GPU memory bandwidth with CUDA MPS or maintaining heavy persistent volumetric maps, <strong>R&sup3;-Minimal</strong> carves a stateless, <code>48 KB</code> L1d-resident pure-CPU reflex plane onto 4 idle ARM cores (<code>0.97&ndash;1.06 ms</code>, <code>0%</code> miss, <code>+0.00 W</code> incremental CPU-rail power) and elevates this 200&times;-faster CPU plane to govern the <code>230 ms</code> GPU VLA pipeline across three reinforcing pillars.</p>
+    </div>
+
+    <div class="kpi-4" style="margin-top:0;margin-bottom:24px">
+      <div class="kpi"><div class="v ok">0.97 / 1.23 ms</div><div class="l">Thor Co-Exec Latency (0.0% Miss &middot; VLA 0.991&times;)</div></div>
+      <div class="kpi"><div class="v" style="color:var(--red)">0 / 8 Feasible</div><div class="l">CUDA MPS Disjoint-SM Splits (&plus;16%&ndash;46% Mem Slowdown)</div></div>
+      <div class="kpi"><div class="v ok">48.50% SSR</div><div class="l">233-Ep 1C-Thor (12.88% Hit &middot; Beats 0 ms Baselines)</div></div>
+      <div class="kpi"><div class="v ok">40.3% vs 6.5%</div><div class="l">Harsh D435i Noise vs Persistent GPU TSDF (p=3.0&times;10<sup>&minus;8</sup>)</div></div>
+    </div>
+
+    <div class="proto-grid" style="margin-bottom:26px">
+      <div class="proto-card">
+        <div class="k">Pillar 1 &middot; Physical Plane Isolation</div>
+        <h3>Private L1d Beats Hardware GPU Partitioning</h3>
+        <p>8 disjoint-SM CUDA MPS splits prove GPU L2/LPDDR5X bandwidth contention breaks both <code>cuRobo v2</code> &amp; <code>KNOWS</code> (64%&ndash;100% miss). Our 48 KB Morton hash stays inside private ARM L1d (<code>IPC 5.08</code> on Orin ISA <code>-march=armv8.2-a</code>) with <code>+0.00 W</code> CPU-rail sleep at the <code>4T</code> U-curve optimum.</p>
+      </div>
+      <div class="proto-card">
+        <div class="k">Pillar 2 &middot; Stateless Minimalism</div>
+        <h3>Speed + Less State Beats Heavy Volumetric Maps</h3>
+        <p>Pruning <code>32&sup3;</code> ESDF, 6-branch Detour, BorderGate, and M3 cuts core code to <strong>1,432 LOC</strong> while raising SSR by <strong>+11.7 pp</strong> (keeping BC-VLA in-distribution). Stateless frame-by-frame Morton clustering naturally rejects harsh D435i stereo noise where GPU TSDF collapses to <code>6.5%</code>.</p>
+      </div>
+      <div class="proto-card">
+        <div class="k">Pillar 3 &middot; CPU-Governed VLA Contract</div>
+        <h3>Horizon-Slack Law Across the 0 ms / Thor Boundary</h3>
+        <p>A 15-LOC CPU contract governed by <code>H_out &ge; H_exec + &lceil;T_vla/&Delta;t&rceil;</code> aligns in-flight GPU chunks on cruising and invalidates them on CPU deflection&mdash;lifting <code>&pi;0.5</code> async SSR by <strong>+20.8 pp</strong> (<code>28.6% &rarr; 49.4%</code>, <code>p=0.0052</code>) while cutting wasted GPU prefetches by <strong>&minus;39.9%</strong>.</p>
+      </div>
+    </div>
+
+    <div class="fig-stack">
+      <div class="fig-box">
+        <img src="benchmark_figs/asplos_p5/fig0_boundary_0ms_vs_thor.png" alt="Ideal 0 ms Algorithm Ceiling vs Real Single-SoC Thor Boundary Comparison">
+      </div>
+
+      <div class="fig-box">
+        <img src="benchmark_figs/asplos_p5/fig1_gpu_mps_vs_cpu_pareto.png" alt="Pillar 1 Hero: Single-SoC Pareto Frontier — 8 Disjoint-SM CUDA MPS Splits vs Idle ARM CPU Harvesting">
+      </div>
+
+      <div class="fig-box">
+        <img src="benchmark_figs/asplos_p5/fig2_thor_subms_pmu_ucurve.png" alt="Pillar 1 Microarchitecture: Same-Language C++ Ablation, Orin ARMv8.2-A Equivalence, Rail-Consistent Power Law and 4T Tail-Latency U-Curve">
+      </div>
+
+      <div class="fig-box" style="padding:12px 18px">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pillar 1 &middot; Guard &amp; Isolation Configuration (Real Thor Silicon)</th>
+                <th style="text-align:right">Guard Solo p50/p95</th>
+                <th>Co-Exec p50/p95</th>
+                <th>Slowdown vs Solo</th>
+                <th>Miss &gt;50ms</th>
+                <th>VLA Co-Exec (vs 20-SM)</th>
+                <th>Power Rail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">MPS 100/100 (20/20 SM)</span></td><td class="num" style="text-align:right">37.1 <span class="ci">/ 41.6 ms</span></td><td class="num hit-hi"><strong>51.5</strong> <span class="ci">/ 119.9 ms</span></td><td class="num hit-hi"><strong>+38.9%</strong></td><td class="num hit-hi"><strong>64.0%</strong></td><td class="num hit-hi">287.1 ms <strong>(1.25&times;)</strong></td><td class="num">72.4 W</td></tr><tr><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">MPS 80/20 (16/4 SM)</span></td><td class="num" style="text-align:right">103.1 <span class="ci">/ 107.8 ms</span></td><td class="num hit-hi"><strong>142.8</strong> <span class="ci">/ 151.2 ms</span></td><td class="num hit-hi"><strong>+38.4%</strong></td><td class="num hit-hi"><strong>100.0%</strong></td><td class="num hit-hi">246.2 ms <strong>(1.07&times;)</strong></td><td class="num">97.4 W</td></tr><tr><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">MPS 70/30 (14/6 SM)</span></td><td class="num" style="text-align:right">75.0 <span class="ci">/ 79.4 ms</span></td><td class="num hit-hi"><strong>102.5</strong> <span class="ci">/ 116.8 ms</span></td><td class="num hit-hi"><strong>+36.6%</strong></td><td class="num hit-hi"><strong>100.0%</strong></td><td class="num hit-hi">261.4 ms <strong>(1.13&times;)</strong></td><td class="num">70.2 W</td></tr><tr><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">MPS 60/40 (12/8 SM)</span></td><td class="num" style="text-align:right">61.1 <span class="ci">/ 64.7 ms</span></td><td class="num hit-hi"><strong>77.4</strong> <span class="ci">/ 81.8 ms</span></td><td class="num hit-hi"><strong>+26.7%</strong></td><td class="num hit-hi"><strong>100.0%</strong></td><td class="num hit-hi">281.6 ms <strong>(1.22&times;)</strong></td><td class="num">73.4 W</td></tr><tr><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">MPS 30/70 (6/14 SM)</span></td><td class="num" style="text-align:right">44.1 <span class="ci">/ 50.1 ms</span></td><td class="num hit-hi"><strong>51.0</strong> <span class="ci">/ 55.8 ms</span></td><td class="num hit-hi"><strong>+15.6%</strong></td><td class="num hit-hi"><strong>69.5%</strong></td><td class="num hit-hi">343.0 ms <strong>(1.49&times;)</strong></td><td class="num">69.8 W</td></tr><tr><td><span class="badge b-hyb">KNOWS</span> <span class="ci">MPS 80/20 (16/4 SM)</span></td><td class="num" style="text-align:right">101.3 <span class="ci">/ 114.9 ms</span></td><td class="num hit-hi"><strong>147.4</strong> <span class="ci">/ 163.6 ms</span></td><td class="num hit-hi"><strong>+45.5%</strong></td><td class="num hit-hi"><strong>100.0%</strong></td><td class="num hit-hi">245.2 ms <strong>(1.06&times;)</strong></td><td class="num">87.3 W</td></tr><tr><td><span class="badge b-hyb">KNOWS</span> <span class="ci">MPS 60/40 (12/8 SM)</span></td><td class="num" style="text-align:right">70.9 <span class="ci">/ 84.9 ms</span></td><td class="num hit-hi"><strong>91.4</strong> <span class="ci">/ 107.9 ms</span></td><td class="num hit-hi"><strong>+29.0%</strong></td><td class="num hit-hi"><strong>100.0%</strong></td><td class="num hit-hi">301.2 ms <strong>(1.31&times;)</strong></td><td class="num">79.8 W</td></tr><tr><td><span class="badge b-hyb">KNOWS</span> <span class="ci">MPS 30/70 (6/14 SM)</span></td><td class="num" style="text-align:right">56.3 <span class="ci">/ 69.8 ms</span></td><td class="num hit-hi"><strong>66.6</strong> <span class="ci">/ 83.0 ms</span></td><td class="num hit-hi"><strong>+18.3%</strong></td><td class="num hit-hi"><strong>100.0%</strong></td><td class="num hit-hi">365.9 ms <strong>(1.59&times;)</strong></td><td class="num">78.1 W</td></tr><tr class="model-start" style="background:#f0fdfa"><td><span class="badge b-cpu">R&sup3;-Minimal &middot; &pi;0.5 (ActiveSpin)</span> <span class="ci">4 Idle ARM (Thor)</span></td><td class="num" style="text-align:right">0.94 <span class="ci">/ 1.16 ms</span></td><td class="num ok-lo"><strong>0.97</strong> <span class="ci">/ 1.23 ms</span></td><td class="num ok-lo"><strong>+3.1%</strong></td><td class="num ok-lo"><strong>0.0%</strong></td><td class="num ok-lo">235.5 ms <strong>(0.991&times;)</strong></td><td class="num"><strong>18.8 W</strong> <span class="ci">CPU / 76.2 W VIN</span></td></tr><tr style="background:#f0fdfa"><td><span class="badge b-cpu">R&sup3;-Minimal &middot; &pi;0.5 (PassiveS0)</span> <span class="ci">4 Idle ARM (+0W CPU)</span></td><td class="num" style="text-align:right">1.01 <span class="ci">/ 1.28 ms</span></td><td class="num ok-lo"><strong>1.05</strong> <span class="ci">/ 1.71 ms</span></td><td class="num ok-lo"><strong>+3.8%</strong></td><td class="num ok-lo"><strong>0.0%</strong></td><td class="num ok-lo">228.4 ms <strong>(1.000&times;)</strong></td><td class="num"><strong>15.1 W</strong> <span class="ci">CPU / 75.7 W VIN</span></td></tr><tr style="background:#f0fdfa"><td><span class="badge b-cpu">R&sup3;-Minimal &middot; &pi;0.5 (Orin ISA)</span> <span class="ci">-march=armv8.2-a</span></td><td class="num" style="text-align:right">1.01 <span class="ci">/ 1.57 ms</span></td><td class="num ok-lo"><strong>1.06</strong> <span class="ci">/ 1.46 ms</span></td><td class="num ok-lo"><strong>+4.8%</strong></td><td class="num ok-lo"><strong>0.0%</strong></td><td class="num ok-lo">235.3 ms <strong>(1.015&times;)</strong></td><td class="num"><strong>15.3 W</strong> <span class="ci">CPU / 65.8 W VIN</span></td></tr><tr style="background:#f0fdfa"><td><span class="badge b-cpu">R&sup3;-Minimal &middot; OpenVLA-OFT (Spin0)</span> <span class="ci">4 Idle ARM (Thor)</span></td><td class="num" style="text-align:right">1.02 <span class="ci">/ 1.23 ms</span></td><td class="num ok-lo"><strong>1.05</strong> <span class="ci">/ 1.44 ms</span></td><td class="num ok-lo"><strong>+3.5%</strong></td><td class="num ok-lo"><strong>0.0%</strong></td><td class="num ok-lo">202.0 ms <strong>(1.001&times;)</strong></td><td class="num"><strong>13.5 W</strong> <span class="ci">CPU / 63.8 W VIN</span></td></tr><tr style="background:#f0fdfa"><td><span class="badge b-cpu">R&sup3;-Minimal &middot; FastWAM (Spin0)</span> <span class="ci">4 Idle ARM (Thor)</span></td><td class="num" style="text-align:right">1.02 <span class="ci">/ 1.39 ms</span></td><td class="num ok-lo"><strong>1.05</strong> <span class="ci">/ 1.60 ms</span></td><td class="num ok-lo"><strong>+2.7%</strong></td><td class="num ok-lo"><strong>0.0%</strong></td><td class="num ok-lo">258.4 ms <strong>(1.000&times;)</strong></td><td class="num"><strong>14.2 W</strong> <span class="ci">CPU / 57.2 W VIN</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="fig-box">
+        <img src="benchmark_figs/asplos_p5/fig3_realsense_d435i_noise_robustness.png" alt="Pillar 2 Sensor Stress: 462-Episode RealSense D435i Depth Noise, Hole Dropout and Extrinsic Jitter Comparison">
+      </div>
+
+      <div class="fig-box" style="padding:12px 18px">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pillar 2 &middot; RealSense D435i Depth Condition (&pi;0.5 1C-Thor, n=77 each)</th>
+                <th style="text-align:right">R&sup3;-Minimal SSR / Hit</th>
+                <th>OSCBF SSR / Hit</th>
+                <th>cuRobo v2 SSR / Hit</th>
+                <th>Exact Paired McNemar Test</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Clean (Ideal Depth)</strong></td><td class="num ok-lo" style="text-align:right"><strong>42.9%</strong> <span class="ci">[32.4, 54.0]</span> / <strong>10.4%</strong></td><td class="num">28.6% <span class="ci">[19.7, 39.5]</span> / <span class="hit-hi">32.5%</span></td><td class="num hit-hi"><strong>9.1%</strong> <span class="ci">[4.5, 17.6]</span> / 14.3%</td><td style="font-size:12px;color:var(--ink-soft)">Baseline clean reference (n=77)</td></tr><tr><td><strong>D435i-Typical (2 mm &sigma;, 5% holes, &plusmn;2 mm)</strong></td><td class="num ok-lo" style="text-align:right"><strong>41.6%</strong> <span class="ci">[31.2, 52.7]</span> / <strong>6.5%</strong></td><td class="num">29.9% <span class="ci">[20.8, 40.9]</span> / <span class="hit-hi">27.3%</span></td><td class="num hit-hi"><strong>15.6%</strong> <span class="ci">[9.2, 25.3]</span> / 16.9%</td><td style="font-size:12px;color:var(--ink-soft)">vs cuRobo SSR p=8.8e-05; vs OSCBF Hit p=0.0009</td></tr><tr><td><strong>D435i-Harsh (5 mm &sigma;, 15% holes, 12% fly, &plusmn;5 mm)</strong></td><td class="num ok-lo" style="text-align:right"><strong>40.3%</strong> <span class="ci">[30.0, 51.4]</span> / <strong>5.2%</strong></td><td class="num">29.9% <span class="ci">[20.8, 40.9]</span> / <span class="hit-hi">22.1%</span></td><td class="num hit-hi"><strong>6.5%</strong> <span class="ci">[2.8, 14.3]</span> / 23.4%</td><td style="font-size:12px;color:var(--ink-soft)">vs cuRobo SSR 26&ndash;0 (p=3.0&times;10<sup>&minus;8</sup>); vs OSCBF Hit p=0.0024</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="fig-box">
+        <img src="benchmark_figs/asplos_p5/fig5_subtraction_ablation_and_fair_controls.png" alt="Pillar 2 Ablation: Do-Subtraction Paradox (+11.7 pp SSR by Pruning) and Fair 6-DoF Recovery Controls on Legacy GPU Guards">
+      </div>
+
+      <div class="fig-box">
+        <img src="benchmark_figs/asplos_p5/fig4_closed_loop_233ep_async_desync.png" alt="Pillar 3 Evaluation: Full 233-Episode Single-SoC Closed-Loop Results and 4-Way Async Pipeline Causal Decomposition">
+      </div>
+
+      <div class="fig-box" style="padding:12px 18px">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pillar 3 &middot; Full 233-Ep 1C-Thor Closed-Loop System</th>
+                <th style="text-align:right">0 ms Ideal Pooled</th>
+                <th>&pi;0.5 (n=77) SSR/Hit</th>
+                <th>OpenVLA-OFT (n=77)</th>
+                <th>FastWAM (n=79)</th>
+                <th>Pooled 233-Ep SSR / Hit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge b-hyb">KNOWS</span> <span class="ci">GPU + CPU (P3)</span></td><td class="num" style="text-align:right">33.9%</td><td class="num">15.6% / 46.8%</td><td class="num">19.5% / 55.8%</td><td class="num">26.6% / 57.0%</td><td class="num hit-hi"><strong>20.60%</strong> <span class="ci">/ 53.22%</span></td></tr><tr><td><span class="badge b-gpu">cuRobo v2</span> <span class="ci">Pure GPU (P3)</span></td><td class="num" style="text-align:right">28.8%</td><td class="num">9.1% / 14.3%</td><td class="num">24.7% / 24.7%</td><td class="num">38.0% / 17.7%</td><td class="num hit-hi"><strong>24.03%</strong> <span class="ci">/ 18.88%</span></td></tr><tr><td><span class="badge b-cpu">OSCBF</span> <span class="ci">Py/JAX CPU (P3)</span></td><td class="num" style="text-align:right">33.0%</td><td class="num">28.6% / 32.5%</td><td class="num">27.3% / 35.1%</td><td class="num">39.2% / 34.2%</td><td class="num"><strong>31.76%</strong> <span class="ci">/ 33.91%</span></td></tr><tr class="model-start" style="background:#f8fafc"><td><span class="badge b-cpu">R&sup3;-Minimal</span> <span class="ci">Uniform Sync (P4)</span></td><td class="num" style="text-align:right">42.9%</td><td class="num ok-lo">42.9% / 10.4%</td><td class="num ok-lo"><strong>40.3%</strong> / <strong>11.7%</strong></td><td class="num ok-lo"><strong>55.7%</strong> / <strong>12.7%</strong></td><td class="num ok-lo"><strong>46.35%</strong> <span class="ci">/ 11.59%</span></td></tr><tr style="background:#f0fdfa"><td><span class="badge b-cpu">R&sup3;-Minimal</span> <span class="ci">Horizon-Adaptive (P5)</span></td><td class="num" style="text-align:right">42.9%</td><td class="num ok-lo"><strong>49.4%</strong> / <strong>14.3%</strong></td><td class="num ok-lo"><strong>40.3%</strong> / <strong>11.7%</strong></td><td class="num ok-lo"><strong>55.7%</strong> / <strong>12.7%</strong></td><td class="num ok-lo"><strong>48.50%</strong> <span class="ci">[42.2, 54.9] / 12.88%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>4-Way &pi;0.5 Async Causal Decomposition (n=77, Real 228 ms Thor VLA Latency):</strong>
+          <code>Sync</code> = 42.9% SSR / 10.4% Hit &rarr;
+          <code>Naive Async</code> = 28.6% SSR / 16.9% Hit (5,378 prefetches) &rarr;
+          <code>Aligned-Only</code> = 46.8% SSR / 16.9% Hit (4,674 prefetches) &rarr;
+          <strong><code>Aligned + CPU Safety Re-Sync</code> = 49.4% SSR / 14.3% Hit</strong> (3,234 prefetches = <strong>&minus;39.9%</strong> vs Naive / <strong>&minus;30.8%</strong> vs Aligned-Only, 532 surgical CPU invalidations; McNemar vs Naive <code>p = 0.0052</code>).
+        </div>
+        <div class="note-box" style="background:#f0fdfa;border-color:#99f6e4">
+          <strong>Automated Zero-GT &amp; Anti-Reward-Hacking Audit (PASS):</strong>
+          Core engine = <code>1,432 / 1,450 LOC</code> (portable C++20/ARMv8 NEON, zero SVE2 intrinsics, zero simulator GT APIs, zero task/object branches) &middot;
+          <code>15/15</code> Phase 5 Thor silicon runs <code>clean = True</code> (<code>foreign_max_cpu_pct = 0.0%</code>) &middot;
+          <code>725/725</code> new Phase 5 closed-loop episodes verified <code>vis_leaks = 0</code> and <code>t0_hits = 0</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- END_R3_MINIMAL_SECTION -->
+
 <!-- ===== 3. FULL-BENCHMARK 233-EPISODE SIDE-BY-SIDE EXPLORER ===== -->
-<section id="demos" class="alt">
+<section id="demos">
   <div class="wrap">
     <div class="head">
       <div class="sec-k">Full-Benchmark Unedited Rollouts · All 4 Intrusion Modes · 932 Side-by-Side HD Clips</div>
