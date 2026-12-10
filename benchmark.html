@@ -311,7 +311,7 @@ footer a{color:var(--ink);font-weight:500}
     <div class="hero-pills">
       <a class="pill" href="#results">0 ms Results <span class="tag">3 VLAs × 3 Guards</span></a>
       <a class="pill" href="#thor-coexec">Thor Single-SoC <span class="tag">Real Silicon</span></a>
-      <a class="pill" href="#r3-minimal" style="border-color:rgba(13,148,136,0.45);background:rgba(240,253,250,0.92)">R&sup3;-Minimal <span class="tag" style="color:#0f766e">1 ms CPU &middot; ASPLOS</span></a>
+      <a class="pill" href="#r3-minimal" style="border-color:rgba(94,234,212,0.75);background:rgba(13,148,136,0.62);color:#ffffff">R&sup3;-Minimal <span class="tag" style="color:#ccfbf1;opacity:1">1 ms CPU &middot; ASPLOS</span></a>
       <a class="pill" href="#demos">Explorer <span class="tag">932 Videos · 4 Methods</span></a>
       <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics/tree/main/benchmarks/safelibero_pro_step1_80" target="_blank" rel="noopener">Manifests <span class="tag">80-Ep · 233 L2</span></a>
       <a class="pill" href="https://github.com/brandon-lee-bo/R3-Robust-Real-time-Robotics" target="_blank" rel="noopener">Code <span class="tag">GitHub</span></a>
@@ -640,7 +640,7 @@ footer a{color:var(--ink);font-weight:500}
             <thead>
               <tr>
                 <th>Pillar 3 &middot; Full 233-Ep 1C-Thor Closed-Loop System</th>
-                <th style="text-align:right">0 ms Ideal Pooled</th>
+                <th style="text-align:right">0 ms / Zero-Stall</th>
                 <th>&pi;0.5 (n=77) SSR/Hit</th>
                 <th>OpenVLA-OFT (n=77)</th>
                 <th>FastWAM (n=79)</th>
@@ -938,7 +938,10 @@ function renderEpisodes() {
     epStrip.appendChild(b);
   });
   const actEl = epStrip.querySelector(".ep-pill.active");
-  if (actEl) actEl.scrollIntoView({behavior:"smooth", inline:"nearest", block:"nearest"});
+  if (actEl) {
+    const targetLeft = Math.max(0, actEl.offsetLeft - epStrip.offsetLeft - (epStrip.clientWidth - actEl.offsetWidth) / 2);
+    if (_initialRender) { epStrip.scrollLeft = targetLeft; } else { epStrip.scrollTo({left: targetLeft, behavior: "smooth"}); }
+  }
   renderStage(currentPool[curIdx]);
 }
 
@@ -1006,7 +1009,14 @@ function refreshAll() {
   renderTasks();
   renderEpisodes();
 }
+let _initialRender = true;
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 refreshAll();
+_initialRender = false;
+if (!location.hash) {
+  window.scrollTo({top: 0, behavior: "instant"});
+  window.addEventListener("load", () => { if (!location.hash) window.scrollTo({top: 0, behavior: "instant"}); }, {once: true});
+}
 </script>
 </body>
 </html>
